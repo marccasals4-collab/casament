@@ -254,12 +254,9 @@
     .note { max-width: 520px; margin: 0 auto; padding: 1.3rem 1.6rem; border: 1px dashed var(--sage); border-radius: 22px; color: var(--muted); background: var(--paper-2); }
 
     footer { text-align: center; padding: 4rem 1.25rem 3rem; }
-    footer .mono { width: 210px; margin: 0 auto; transition: transform 1.2s var(--ease-out); }
+    footer .mono { width: 240px; margin: 0 auto; transition: transform 1.2s var(--ease-out); }
     footer .mono:hover { transform: rotate(-4deg) scale(1.04); }
     footer .date { font-family: var(--serif); font-size: 1.3rem; margin-top: 0.6rem; letter-spacing: 0.1em; }
-    footer .actions { justify-content: center; margin-top: 1.4rem; }
-    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, calc(100% + 3rem)); visibility: hidden; background: var(--ink); color: var(--paper); padding: 0.7rem 1.3rem; border-radius: 999px; font-size: 0.88rem; transition: transform 0.4s var(--ease-out), visibility 0.4s; z-index: 60; }
-    .toast.show { transform: translate(-50%, 0); visibility: visible; }
 
     @media (hover: none) { .place:hover, .info-card:hover, .stay:hover { transform: none; box-shadow: none; } }
     @media (prefers-reduced-motion: reduce) {
@@ -505,17 +502,9 @@
   </section>
 
   <footer>
-    <img class="mono reveal" src="assets/img/monograma.png" alt="Monograma C &amp; M" width="274" height="256" loading="lazy">
+    <img class="mono reveal" src="assets/img/monograma.webp" alt="Monograma C &amp; M" width="600" height="556" loading="lazy">
     <p class="date">19 · 06 · 2027</p>
-    <div class="actions">
-      <button class="btn soft" id="share">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>
-        Comparteix la web
-      </button>
-    </div>
   </footer>
-
-  <div class="toast" id="toast" role="status"></div>
 
   <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
   <script>
@@ -816,13 +805,6 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
 
-    /* ---------- Compartir ---------- */
-    const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
-    $("#share").addEventListener("click", async () => {
-      const data = { title: "Cristina & Marc · 19 de juny de 2027", url: location.href };
-      if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
-      else { try { await navigator.clipboard.writeText(location.href); toast("Enllaç copiat!"); } catch (e) { toast(location.href); } }
-    });
   })();
   </script>
 </body>
