@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cristina &amp; Marc · 19 de juny de 2027</title>
+  <meta name="description" content="Cristina i Marc es casen el 19 de juny de 2027 a Sant Miquel Sacot (Santa Pau).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbfaf6;
+      --ink: #2f3a32;
+      --muted: #6f7a70;
+      --sage: #8fa38c;
+      --sage-light: #e6ece3;
+      --line: #d8dfd4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Jost", system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+    /* Navegació */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(251, 250, 246, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav ul {
+      list-style: none; display: flex; justify-content: center; gap: 2rem;
+      padding: 0.9rem 1rem; flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none; font-size: 0.78rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    nav a:hover { color: var(--ink); }
+
+    /* Portada */
+    .hero {
+      min-height: 88vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 4rem 1.5rem;
+    }
+    .sprig { width: 120px; height: auto; color: var(--sage); margin-bottom: 1.5rem; }
+    .sprig.flip { transform: scaleY(-1); margin: 1.5rem 0 0; }
+    .kicker {
+      font-size: 0.8rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.2rem;
+    }
+    .names {
+      font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400;
+      font-size: clamp(3rem, 10vw, 6rem); line-height: 1.05; letter-spacing: 0.01em;
+    }
+    .names .amp { font-style: italic; color: var(--sage); padding: 0 0.15em; }
+    .date {
+      margin-top: 1.4rem; font-size: 1.05rem; letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .place { color: var(--muted); margin-top: 0.3rem; }
+
+    /* Compte enrere */
+    .countdown {
+      display: flex; gap: 1.6rem; justify-content: center; margin-top: 2.6rem;
+    }
+    .countdown div { min-width: 4rem; }
+    .countdown span {
+      display: block; font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.4rem; line-height: 1;
+    }
+    .countdown small {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    }
+
+    /* Seccions */
+    section { padding: 5rem 1.5rem; }
+    section.tint { background: var(--sage-light); }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400;
+      font-size: clamp(2rem, 5vw, 2.8rem); text-align: center; margin-bottom: 0.4rem;
+    }
+    .lead { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto 3rem; }
+    .divider { width: 48px; height: 1px; background: var(--sage); margin: 1rem auto 1.4rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line);
+      padding: 2.4rem 2rem; text-align: center;
+    }
+    .card .label {
+      font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sage);
+    }
+    .card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+      font-size: 1.7rem; margin: 0.6rem 0 0.4rem; line-height: 1.2;
+    }
+    .card .time { font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .card p { color: var(--muted); }
+    .btn {
+      display: inline-block; margin-top: 1.4rem; padding: 0.65rem 1.4rem;
+      border: 1px solid var(--ink); text-decoration: none; font-size: 0.75rem;
+      letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.2s;
+    }
+    .btn:hover { background: var(--ink); color: var(--paper); }
+
+    .note {
+      text-align: center; max-width: 560px; margin: 0 auto;
+      border: 1px dashed var(--sage); padding: 2rem; color: var(--muted);
+    }
+
+    footer {
+      text-align: center; padding: 4rem 1.5rem 3rem; color: var(--muted);
+    }
+    footer .mono {
+      font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; color: var(--ink);
+    }
+    footer .mono em { color: var(--sage); }
+    footer small { display: block; margin-top: 0.4rem; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#inici">Inici</a></li>
+      <li><a href="#dia">El dia</a></li>
+      <li><a href="#confirmacio">Confirmació</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="inici">
+    <svg class="sprig" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+      <path d="M8 30 C 40 22, 80 22, 112 30"/>
+      <path d="M30 26 C 26 16, 32 10, 38 8 C 40 16, 36 22, 30 26 Z"/>
+      <path d="M48 24 C 46 14, 54 8, 60 7 C 60 15, 55 21, 48 24 Z"/>
+      <path d="M72 24 C 74 14, 66 8, 60 7"/>
+      <path d="M72 24 C 66 21, 61 15, 60 7"/>
+      <path d="M90 26 C 94 16, 88 10, 82 8 C 80 16, 84 22, 90 26 Z"/>
+    </svg>
+    <p class="kicker">Ens casem</p>
+    <h1 class="names">Cristina<span class="amp">&amp;</span>Marc</h1>
+    <p class="date">Dissabte, 19 de juny de 2027</p>
+    <p class="place">Santa Pau · Olot · la Garrotxa</p>
+
+    <div class="countdown" id="countdown" aria-label="Compte enrere fins al casament">
+      <div><span id="cd-days">–</span><small>dies</small></div>
+      <div><span id="cd-hours">–</span><small>hores</small></div>
+      <div><span id="cd-mins">–</span><small>minuts</small></div>
+    </div>
+  </header>
+
+  <section class="tint" id="dia">
+    <div class="wrap">
+      <h2>El dia</h2>
+      <div class="divider"></div>
+      <p class="lead">Ens farà molta il·lusió compartir aquest dia amb vosaltres.</p>
+
+      <div class="cards">
+        <article class="card">
+          <p class="label">La cerimònia</p>
+          <h3>Església de Sant Miquel Sacot</h3>
+          <p class="time">11.30 h</p>
+          <p>Santa Pau, la Garrotxa</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sant+Miquel+de+Sacot+Santa+Pau" target="_blank" rel="noopener">Com arribar-hi</a>
+        </article>
+
+        <article class="card">
+          <p class="label">La celebració</p>
+          <h3>Restaurant La Moixina</h3>
+          <p class="time">Després de la cerimònia</p>
+          <p>Olot, la Garrotxa</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+La+Moixina+Olot" target="_blank" rel="noopener">Com arribar-hi</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="confirmacio">
+    <div class="wrap">
+      <h2>Confirmació d'assistència</h2>
+      <div class="divider"></div>
+      <div class="note">
+        Ben aviat podreu confirmar la vostra assistència des d'aquí.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mono">C <em>&amp;</em> M</div>
+    <small>19 · 06 · 2027</small>
+  </footer>
+
+  <script>
+    // Compte enrere fins a les 11.30 h (hora d'estiu peninsular, UTC+2)
+    const target = new Date("2027-06-19T11:30:00+02:00").getTime();
+    const el = (id) => document.getElementById(id);
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        el("countdown").innerHTML = '<p class="serif" style="font-size:1.6rem">Avui és el gran dia!</p>';
+        return;
+      }
+      el("cd-days").textContent = Math.floor(diff / 86400000);
+      el("cd-hours").textContent = Math.floor((diff % 86400000) / 3600000);
+      el("cd-mins").textContent = Math.floor((diff % 3600000) / 60000);
+    }
+    tick();
+    setInterval(tick, 30000);
+  </script>
+</body>
+</html>
