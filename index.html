@@ -115,6 +115,14 @@
     }
     .btn:hover { background: var(--ink); color: var(--paper); }
 
+    .list { list-style: none; text-align: left; margin-top: 1.2rem; }
+    .list li { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+    .list li:first-child { border-top: none; }
+    .list a { font-weight: 400; text-decoration: none; border-bottom: 1px solid var(--sage); }
+    .list a:hover { color: var(--sage); }
+    .list span { display: block; font-size: 0.9rem; color: var(--muted); }
+    .tint .note { background: var(--paper); }
+
     .note {
       text-align: center; max-width: 560px; margin: 0 auto;
       border: 1px dashed var(--sage); padding: 2rem; color: var(--muted);
@@ -136,7 +144,10 @@
     <ul>
       <li><a href="#inici">Inici</a></li>
       <li><a href="#dia">El dia</a></li>
+      <li><a href="#practica">Info pràctica</a></li>
+      <li><a href="#allotjament">On dormir</a></li>
       <li><a href="#confirmacio">Confirmació</a></li>
+      <li><a href="#fotos">Fotos</a></li>
     </ul>
   </nav>
 
@@ -187,12 +198,79 @@
     </div>
   </section>
 
+  <section id="practica">
+    <div class="wrap">
+      <h2>Informació pràctica</h2>
+      <div class="divider"></div>
+      <p class="lead">Algunes coses que us poden ser útils per gaudir del dia.</p>
+
+      <div class="cards">
+        <article class="card">
+          <p class="label">Aparcament</p>
+          <h3>A l'església</h3>
+          <p>Podeu aparcar al camp del costat de l'església de Sant Miquel Sacot.</p>
+        </article>
+        <article class="card">
+          <p class="label">Aparcament</p>
+          <h3>Al restaurant</h3>
+          <p>La Moixina disposa d'aparcament per als convidats.</p>
+        </article>
+        <article class="card">
+          <p class="label">Una recomanació</p>
+          <h3>Calçat còmode</h3>
+          <p>El ball serà a l'exterior, sobre gespa. Us recomanem portar calçat còmode, o un recanvi, per poder ballar tranquil·lament.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="allotjament">
+    <div class="wrap">
+      <h2>On dormir</h2>
+      <div class="divider"></div>
+      <p class="lead">Si us voleu quedar a dormir, aquí teniu algunes opcions a prop. Us recomanem reservar amb temps.</p>
+
+      <div class="cards">
+        <article class="card stay">
+          <p class="label">A Santa Pau</p>
+          <h3>A prop de l'església</h3>
+          <ul class="list">
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Cal+Sastre+Santa+Pau" target="_blank" rel="noopener">Hotel Cal Sastre</a><span>Hotel al nucli medieval, amb restaurant i piscina</span></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Can+Menci%C3%B3+Pla%C3%A7a+Major+Santa+Pau" target="_blank" rel="noopener">Can Menció – Plaça Major</a><span>Habitacions a la plaça Major</span></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Allotjaments+Rurals+Can+Pere+Petit+Santa+Pau" target="_blank" rel="noopener">Can Pere Petit</a><span>Apartaments i habitacions rurals</span></li>
+          </ul>
+        </article>
+        <article class="card stay">
+          <p class="label">A Olot</p>
+          <h3>A prop del restaurant</h3>
+          <ul class="list">
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Olot+Centre" target="_blank" rel="noopener">Hotel Olot Centre</a><span>Al centre, amb aparcament privat</span></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+La+Perla+d%27Olot" target="_blank" rel="noopener">Hotel La Perla d'Olot</a><span>Hotel familiar</span></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Borrell+Olot" target="_blank" rel="noopener">Hotel Borrell</a><span>Zona tranquil·la</span></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Estaci%C3%B3+Olot" target="_blank" rel="noopener">Hotel Estació</a><span>Al centre d'Olot</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="confirmacio">
     <div class="wrap">
       <h2>Confirmació d'assistència</h2>
       <div class="divider"></div>
       <div class="note">
         Ben aviat podreu confirmar la vostra assistència des d'aquí.
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="fotos">
+    <div class="wrap">
+      <h2>Les vostres fotos</h2>
+      <div class="divider"></div>
+      <p class="lead">Ens encantarà veure el dia a través dels vostres ulls. Podreu penjar-hi les fotos i els vídeos que feu durant el casament.</p>
+      <div class="note">
+        L'enllaç a l'àlbum compartit estarà disponible aquí el dia del casament.
       </div>
     </div>
   </section>
