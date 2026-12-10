@@ -9,339 +9,294 @@
   <meta property="og:description" content="Ens casem! Tota la informació del dia.">
   <meta property="og:image" content="assets/img/paisatge.jpg">
   <meta name="theme-color" content="#f8f7f2">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+  <link rel="preload" as="image" href="assets/img/paisatge-2x.jpg">
   <style>
+    /* ============ Paleta i tipus (tot en un sol bloc) ============ */
     :root {
       --paper: #f8f7f2;
       --paper-2: #fdfcf8;
       --ink: #3a403a;
-      --muted: #747c73;
-      --sage: #7f9a72;
+      --muted: #737b72;
+      --sage: #7f9a72;          /* l'únic accent */
       --sage-dark: #5b7350;
       --sage-light: #edf1e7;
       --line: #dfe3d8;
-      --shadow: 0 10px 30px -18px rgba(58, 64, 58, 0.35);
+      --shadow: 0 18px 40px -24px rgba(58, 64, 58, 0.45);
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Jost", system-ui, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
+    html, body { background: var(--paper); overflow-x: clip; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
     body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-weight: 300;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      color: var(--ink); font-family: var(--sans); font-weight: 300;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
     }
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
     button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
 
-    /* ---------- Navegació ---------- */
+    /* ============ Navegació ============ */
     .nav {
       position: fixed; inset: 0 0 auto 0; z-index: 50;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
-      transition: background 0.35s, box-shadow 0.35s, padding 0.35s;
+      transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
     }
-    .nav.scrolled {
-      background: rgba(248, 247, 242, 0.94);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 1px 0 var(--line);
-      padding-top: 0.6rem; padding-bottom: 0.6rem;
-    }
-    .brand {
-      font-family: var(--serif); font-size: 1.5rem; text-decoration: none;
-      opacity: 0; transition: opacity 0.35s;
-    }
-    .nav.scrolled .brand { opacity: 1; }
-    .brand em { color: var(--sage); font-style: italic; }
+    .nav.scrolled { background: rgba(248, 247, 242, 0.9); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+    .brand { font-family: var(--serif); font-size: 1.5rem; text-decoration: none; }
+    .brand em { color: var(--sage); }
     .nav ul { list-style: none; display: flex; gap: 1.8rem; }
     .nav ul a {
-      position: relative; text-decoration: none; font-size: 0.76rem;
-      letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
-      padding: 0.3rem 0; transition: color 0.2s;
+      position: relative; text-decoration: none; font-size: 0.74rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted); padding: 0.3rem 0; transition: color 0.2s;
     }
     .nav ul a::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-      background: var(--sage); transform: scaleX(0); transition: transform 0.3s;
+      background: var(--sage); transform: scaleX(0); transition: transform 0.4s var(--ease-out);
     }
     .nav ul a:hover, .nav ul a.active { color: var(--ink); }
     .nav ul a.active::after, .nav ul a:hover::after { transform: scaleX(1); }
-    .menu-btn {
-      display: none; background: none; border: 0; width: 40px; height: 40px;
-      position: relative;
-    }
-    .menu-btn span {
-      position: absolute; left: 9px; right: 9px; height: 1.5px; background: var(--ink);
-      transition: transform 0.3s, opacity 0.3s;
-    }
-    .menu-btn span:nth-child(1) { top: 14px; }
-    .menu-btn span:nth-child(2) { top: 20px; }
-    .menu-btn span:nth-child(3) { top: 26px; }
+    .menu-btn { display: none; background: none; border: 0; width: 40px; height: 40px; position: relative; }
+    .menu-btn span { position: absolute; left: 9px; right: 9px; height: 1.5px; background: var(--ink); transition: transform 0.3s, opacity 0.3s; }
+    .menu-btn span:nth-child(1) { top: 14px; } .menu-btn span:nth-child(2) { top: 20px; } .menu-btn span:nth-child(3) { top: 26px; }
     .nav.open .menu-btn span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
     .nav.open .menu-btn span:nth-child(2) { opacity: 0; }
     .nav.open .menu-btn span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
     @media (max-width: 760px) {
-      .brand { opacity: 1; }
       .menu-btn { display: block; }
       .nav ul {
-        position: fixed; inset: 0; z-index: -1; flex-direction: column;
-        align-items: center; justify-content: center; gap: 2rem;
-        background: var(--paper); opacity: 0; pointer-events: none;
-        transition: opacity 0.35s;
+        position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2rem; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity 0.35s;
       }
       .nav ul a { font-size: 0.95rem; }
       .nav.open ul { opacity: 1; pointer-events: auto; }
     }
 
-    /* ---------- Portada ---------- */
-    .hero {
-      position: relative; padding-top: clamp(5.5rem, 12vh, 8rem);
-      text-align: center; overflow: hidden;
-    }
-    #petals { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-    .hero-top { position: relative; max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
-    .hero-flowers {
-      position: absolute; top: -1.5rem; width: clamp(120px, 20vw, 220px);
-      opacity: 0;
-      animation: appear 1.4s ease 0.2s forwards, sway 7s ease-in-out infinite;
-    }
-    .hero-flowers.left { left: clamp(-1rem, 2vw, 2rem); transform-origin: 20% 80%; }
-    .hero-flowers.right { right: clamp(-1rem, 2vw, 2rem); transform-origin: 80% 80%; animation-delay: 0.2s, -3.5s; }
-    @keyframes appear { to { opacity: 1; } }
-    @media (max-width: 600px) {
-      .hero-flowers { width: 92px; top: -2.6rem; }
-      .hero-flowers.left { left: -0.6rem; } .hero-flowers.right { right: -0.6rem; }
-    }
-    @keyframes sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+    /* ============ L'escenari: el recorregut del dia ============ */
+    .stage { position: relative; height: 620svh; }
+    .stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
-    .kicker, h1, .hero-date { position: relative; z-index: 2; }
-    .kicker {
-      font-size: 0.78rem; letter-spacing: 0.34em; text-transform: uppercase;
-      color: var(--sage-dark); margin-bottom: 0.6rem;
+    /* El món: la il·lustració i el camí comparteixen coordenades (1344 × 488) */
+    .world {
+      position: absolute; left: 0; top: 0; width: 1344px; height: 488px;
+      transform-origin: 0 0; will-change: transform; z-index: 1;
     }
+    .world img {
+      width: 1344px; height: 488px; max-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%), linear-gradient(to right, transparent 0, #000 2%, #000 98%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to bottom, transparent 0, #000 9%), linear-gradient(to right, transparent 0, #000 2%, #000 98%, transparent 100%);
+              mask-composite: intersect;
+    }
+    .world svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .route-ghost { fill: none; stroke: var(--ink); stroke-opacity: 0.28; stroke-width: 1.6; stroke-dasharray: 1 7; stroke-linecap: round; }
+    .route-ink { fill: none; stroke: #fdfcf8; stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 1.5px rgba(58, 64, 58, 0.55)); }
+    .pin-dot { transform-box: fill-box; transform-origin: center; }
+    .pin-ring { fill: none; stroke: #fdfcf8; stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out infinite; }
+    @keyframes ring { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+
+    /* Benvinguda (entre el món i les flors) */
+    .intro {
+      position: absolute; left: 0; right: 0; top: 0; z-index: 3; text-align: center;
+      padding: clamp(5.2rem, 12svh, 7.5rem) 1rem 0; will-change: transform, opacity, filter;
+    }
+    .kicker { font-size: 0.76rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--sage-dark); }
     h1 {
       font-family: var(--serif); font-weight: 500; text-transform: uppercase;
-      font-size: clamp(2.6rem, 8.5vw, 5.4rem); line-height: 1.02; letter-spacing: 0.04em;
+      font-size: clamp(2.3rem, 8vw, 5.4rem); line-height: 1; letter-spacing: 0.03em; margin-top: 0.6rem;
     }
-    h1 .amp { font-style: italic; text-transform: none; color: var(--sage); font-weight: 400; padding: 0 0.12em; }
-    .hero-date { margin-top: 0.9rem; font-family: var(--serif); font-size: clamp(1.15rem, 2.6vw, 1.45rem); }
+    h1 .amp { font-style: italic; text-transform: none; color: var(--sage); font-weight: 400; padding: 0 0.1em; }
+    .hero-date { margin-top: 0.8rem; font-family: var(--serif); font-size: clamp(1.1rem, 2.5vw, 1.45rem); }
     .hero-date .dot { color: var(--sage); padding: 0 0.5em; }
     @media (max-width: 600px) {
       h1 { font-size: clamp(2rem, 10.5vw, 2.6rem); letter-spacing: 0.02em; }
       .hero-date .dot { display: none; }
-      .hero-date .where { display: block; font-size: 0.95em; color: var(--muted); }
+      .hero-date .where { display: block; font-size: 0.92em; color: var(--muted); }
+    }
+    .countdown { display: flex; justify-content: center; gap: clamp(0.4rem, 1.6vw, 0.8rem); margin-top: 1.4rem; }
+    .cd-box { width: clamp(60px, 14vw, 78px); padding: 0.55rem 0 0.4rem; background: rgba(253, 252, 248, 0.85); border: 1px solid var(--line); border-radius: 14px; }
+    .cd-num { display: block; font-family: var(--serif); font-size: 1.85rem; line-height: 1.1; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .cd-box small { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+    /* Les flors que s'aparten (capa més propera) */
+    .fg { position: absolute; z-index: 4; pointer-events: none; will-change: transform, opacity; width: clamp(110px, 17vw, 230px); }
+    .fg.l { left: max(1vw, calc(50% - 560px)); top: clamp(3.8rem, 9svh, 5.5rem); }
+    .fg.r { right: max(1vw, calc(50% - 560px)); top: clamp(3.6rem, 8.6svh, 5.3rem); }
+    @media (max-width: 600px) { .fg { width: 96px; } .fg.l { left: -0.6rem; } .fg.r { right: -0.6rem; } }
+
+    #petals { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+
+    /* Targetes de cada moment */
+    .beat {
+      position: absolute; z-index: 6; top: 50%; width: min(390px, 36vw);
+      background: rgba(253, 252, 248, 0.95); border: 1px solid var(--line); border-radius: 28px;
+      padding: 2rem 2rem 1.8rem; box-shadow: var(--shadow); opacity: 0; pointer-events: none; will-change: transform, opacity;
+    }
+    .beat.right { right: clamp(1.5rem, 6vw, 6rem); }
+    .beat.left { left: clamp(1.5rem, 6vw, 6rem); }
+    .beat .eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); }
+    .beat .time { font-family: var(--serif); font-size: 2.6rem; line-height: 1; margin: 0.5rem 0 0.2rem; font-variant-numeric: tabular-nums; }
+    .beat h2 { font-family: var(--serif); font-weight: 500; font-size: 1.8rem; line-height: 1.12; }
+    .beat p { color: var(--muted); margin-top: 0.35rem; }
+    .beat .actions { margin-top: 1.2rem; }
+    @media (max-width: 760px), (orientation: portrait) {
+      .beat { top: auto; bottom: 4.6rem; left: 1rem; right: 1rem; width: auto; padding: 1.4rem 1.5rem; border-radius: 24px; }
+      .beat.right, .beat.left { left: 1rem; right: 1rem; }
+      .beat .time { font-size: 2.1rem; }
+      .beat h2 { font-size: 1.5rem; }
     }
 
-    .fade-up { opacity: 0; transform: translateY(18px); animation: fadeUp 1s forwards; }
-    .d1 { animation-delay: 0.15s; } .d2 { animation-delay: 0.35s; }
-    .d3 { animation-delay: 0.55s; } .d4 { animation-delay: 0.8s; }
-    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+    .outro {
+      position: absolute; left: 0; right: 0; z-index: 3; text-align: center; top: clamp(6rem, 18svh, 10rem);
+      opacity: 0; will-change: opacity, transform;
+    }
+    .outro p { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; }
+    .outro p em { color: var(--sage); }
+    .outro small { display: block; margin-top: 0.6rem; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
 
-    .countdown { display: flex; justify-content: center; gap: clamp(0.5rem, 2vw, 1rem); margin: 2rem auto 0; }
-    .cd-box {
-      width: clamp(64px, 15vw, 86px); padding: 0.75rem 0 0.55rem;
-      background: var(--paper-2); border: 1px solid var(--line); box-shadow: var(--shadow);
+    /* Rètol del camí, mentre es dibuixa */
+    .route-note {
+      position: absolute; z-index: 6; left: 50%; bottom: 4.4rem; transform: translateX(-50%);
+      opacity: 0; text-align: center; font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      background: rgba(253, 252, 248, 0.9); border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.55rem 1.4rem 0.6rem; white-space: nowrap; will-change: opacity;
     }
-    .cd-num {
-      display: block; height: 2.3rem; overflow: hidden;
-      font-family: var(--serif); font-size: 2.1rem; line-height: 2.3rem; font-weight: 500;
-    }
-    .cd-num span { display: block; }
-    .cd-num.tick span { animation: tick 0.45s ease; }
-    @keyframes tick { from { transform: translateY(-60%); opacity: 0; } to { transform: none; opacity: 1; } }
-    .cd-box small { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .route-note span { display: block; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); }
+    @media (orientation: portrait) { .route-note { bottom: auto; top: 62svh; } }
 
-    .landscape-wrap { position: relative; margin-top: -1rem; z-index: 1; }
-    .landscape {
-      width: 100%; max-width: 1344px; margin: 0 auto;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 100%);
-              mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 100%);
-      will-change: transform;
+    /* Indicador de progrés */
+    .steps {
+      position: absolute; z-index: 7; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 0.9rem; padding: 0.55rem 1.1rem;
+      background: rgba(253, 252, 248, 0.88); border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(6px);
+      font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
     }
-    .scroll-cue {
-      position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 4;
-      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-      background: rgba(253, 252, 248, 0.85); border: 1px solid var(--line); text-decoration: none;
-      animation: bob 2.4s ease-in-out infinite;
-    }
-    @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+    .steps span { transition: color 0.3s; }
+    .steps span.on { color: var(--ink); }
+    .steps .bar { width: 64px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+    .steps .bar i { display: block; height: 100%; width: 100%; background: var(--sage); transform-origin: 0 50%; transform: scaleX(0); }
+    @media (max-width: 420px) { .steps { gap: 0.55rem; padding: 0.5rem 0.8rem; font-size: 0.58rem; } .steps .bar { width: 34px; } }
 
-    /* ---------- Seccions ---------- */
-    section { position: relative; padding: clamp(4rem, 9vw, 6.5rem) 1.25rem; }
+    /* Sense JavaScript: el recorregut es mostra com una pàgina normal */
+    html:not(.js) .stage { height: auto; }
+    html:not(.js) .stage__pin { position: relative; height: auto; overflow: visible; padding-bottom: 2rem; }
+    html:not(.js) .world { position: relative; width: 100%; height: auto; }
+    html:not(.js) .world img { width: 100%; height: auto; }
+    html:not(.js) .intro, html:not(.js) .beat { position: relative; opacity: 1; inset: auto; margin: 1rem auto; }
+    html:not(.js) .steps, html:not(.js) .outro, html:not(.js) .route-note, html:not(.js) .world svg { display: none; }
+
+    /* ============ Seccions ============ */
+    section.block { position: relative; padding: clamp(4.5rem, 9vw, 7rem) 1.25rem; }
     .tint { background: var(--sage-light); }
     .wrap { max-width: 1000px; margin: 0 auto; }
     .section-head { text-align: center; margin-bottom: 3rem; }
     .section-head img { width: 190px; margin: 0 auto 0.8rem; }
-    h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 5vw, 3rem); line-height: 1.1; }
+    .section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -0.01em; }
+    .section-head h2 em { color: var(--sage); }
     .lead { color: var(--muted); max-width: 560px; margin: 0.8rem auto 0; }
-    .corner { position: absolute; width: 110px; opacity: 0.9; pointer-events: none; }
-    .corner.bl { left: 0.5rem; bottom: 0.5rem; }
-    .corner.br { right: 0.5rem; bottom: 0.5rem; }
+    .corner { position: absolute; width: 110px; pointer-events: none; }
+    .corner.bl { left: 0.5rem; bottom: 0.5rem; } .corner.br { right: 0.5rem; bottom: 0.5rem; }
 
-    /* Revelar en fer scroll */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-
-    /* ---------- El dia: línia de temps ---------- */
-    .timeline { position: relative; }
-    .timeline::before {
-      content: ""; position: absolute; left: 50%; top: 2rem; bottom: 2rem; width: 0;
-      border-left: 1.5px dashed var(--sage); opacity: 0.6;
-    }
-    .stop {
-      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
-      align-items: center; margin-bottom: 4rem;
-    }
-    .stop:last-child { margin-bottom: 0; }
-    .stop::after {
-      content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px;
-      transform: translate(-50%, -50%) rotate(45deg);
-      background: var(--paper); border: 1.5px solid var(--sage);
-    }
-    .tint .stop::after { background: var(--sage-light); }
-    .stop:nth-child(even) .stop-img { order: 2; }
-    .stop-img {
-      background: var(--paper-2); padding: 0.8rem; box-shadow: var(--shadow);
-      transform: rotate(-1.5deg); transition: transform 0.5s ease;
-    }
-    .stop:nth-child(even) .stop-img { transform: rotate(1.5deg); }
-    .stop-img:hover { transform: rotate(0) scale(1.03); }
-    .stop-img img { width: 100%; }
-    .stop-time {
-      display: inline-block; font-family: var(--serif); font-size: 1.15rem; font-style: italic;
-      color: var(--sage-dark); border-bottom: 1px solid var(--sage); margin-bottom: 0.4rem;
-    }
-    .stop .label { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-    .stop h3 { font-family: var(--serif); font-weight: 500; font-size: 1.9rem; line-height: 1.15; margin: 0.3rem 0; }
-    .stop p { color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+    html.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    html.js .reveal.in { opacity: 1; transform: none; }
 
     .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.65rem 1.2rem; border: 1px solid var(--ink); background: transparent;
-      text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-      transition: background 0.2s, color 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.25rem;
+      border: 1px solid var(--ink); border-radius: 999px; background: transparent; text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .btn:hover { background: var(--ink); color: var(--paper); }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.96); }
     .btn.soft { border-color: var(--sage); color: var(--sage-dark); }
     .btn.soft:hover { background: var(--sage); color: #fff; }
     .btn svg { width: 15px; height: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-    @media (max-width: 760px) {
-      .timeline::before { left: 7px; }
-      .stop { grid-template-columns: 1fr; gap: 1.5rem; padding-left: 2rem; }
-      .stop::after { left: 7px; top: 1.5rem; }
-      .stop:nth-child(even) .stop-img { order: 0; }
+    /* Com arribar-hi */
+    .places { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .place {
+      display: grid; grid-template-columns: 120px 1fr; gap: 1.1rem; align-items: center; text-align: left;
+      background: var(--paper-2); border: 1px solid var(--line); border-radius: 28px; padding: 0.9rem 1.2rem 0.9rem 0.9rem;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.4s var(--ease-out);
     }
-
-    /* Calendari i mapa */
-    .calendar {
-      margin: 4rem auto 0; text-align: center; padding: 2rem 1.5rem;
-      border: 1px solid var(--line); background: var(--paper-2); max-width: 620px;
-    }
-    .calendar p { font-family: var(--serif); font-size: 1.35rem; margin-bottom: 1rem; }
-    .calendar .actions { justify-content: center; margin-top: 0; }
-
-    .map-box { margin-top: 3rem; }
-    .tabs { display: flex; justify-content: center; gap: 0.4rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .tab {
-      background: transparent; border: 1px solid var(--line); padding: 0.55rem 1.2rem;
-      font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
-      transition: all 0.25s;
-    }
-    .tab:hover { border-color: var(--sage); color: var(--ink); }
-    .tab[aria-selected="true"] { background: var(--sage); border-color: var(--sage); color: #fff; }
-    .map-frame {
-      position: relative; aspect-ratio: 16 / 8; background: var(--paper-2);
-      border: 1px solid var(--line); padding: 0.5rem; box-shadow: var(--shadow);
-    }
+    .place:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .place[aria-selected="true"] { border-color: var(--sage); box-shadow: 0 0 0 1px var(--sage) inset; }
+    .place img { width: 120px; height: 84px; object-fit: cover; border-radius: 18px; }
+    .place .eyebrow { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-dark); }
+    .place strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.15; }
+    .place small { color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 700px) { .places { grid-template-columns: 1fr; } }
+    .map-frame { margin-top: 1.2rem; aspect-ratio: 16 / 8; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); box-shadow: var(--shadow); }
     .map-frame iframe { width: 100%; height: 100%; border: 0; filter: saturate(0.75) sepia(0.08); }
-    @media (max-width: 760px) { .map-frame { aspect-ratio: 4 / 4; } }
+    @media (max-width: 700px) { .map-frame { aspect-ratio: 1 / 1; } }
+    .map-actions { justify-content: center; margin-top: 1.2rem; }
+    .calendar { margin: 3.5rem auto 0; text-align: center; padding: 2rem 1.5rem; border: 1px solid var(--line); border-radius: 28px; background: var(--paper-2); max-width: 620px; }
+    .calendar p { font-family: var(--serif); font-size: 1.45rem; margin-bottom: 1rem; }
+    .calendar .actions { justify-content: center; }
 
-    /* ---------- Informació pràctica ---------- */
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
-    .info-card {
-      background: var(--paper-2); border: 1px solid var(--line); padding: 2rem;
-      text-align: center; transition: transform 0.35s, box-shadow 0.35s;
-    }
+    /* Informació pràctica */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
+    .info-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 28px; padding: 2rem; text-align: center; transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
     .info-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
     .info-card .art { height: 170px; display: grid; place-items: center; margin-bottom: 1rem; }
     .info-card .art img { max-height: 170px; width: auto; }
     .info-card .art img.small { width: 112px; max-height: none; }
     .info-card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; margin-bottom: 0.6rem; }
-    .info-card p { color: var(--muted); }
-    .info-card dl { text-align: left; margin-top: 0.4rem; }
-    .info-card dt { font-weight: 500; color: var(--ink); margin-top: 0.8rem; font-size: 0.95rem; }
-    .info-card dd { color: var(--muted); }
+    .info-card p, .info-card dd { color: var(--muted); }
+    .info-card dl { text-align: left; }
+    .info-card dt { font-weight: 500; margin-top: 0.8rem; font-size: 0.95rem; }
 
-    /* ---------- On dormir ---------- */
+    /* On dormir */
+    .tabs { display: flex; justify-content: center; gap: 0.4rem; flex-wrap: wrap; }
+    .tab { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1.2rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); transition: all 0.25s; }
+    .tab:hover { border-color: var(--sage); color: var(--ink); }
+    .tab[aria-selected="true"] { background: var(--sage); border-color: var(--sage); color: #fff; }
     .stay-panel { display: none; }
-    .stay-panel.active { display: grid; animation: fadeIn 0.5s ease; }
+    .stay-panel.active { display: grid; animation: fadeIn 0.6s var(--ease-out); }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .stay-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
-    .stay {
-      display: flex; flex-direction: column; justify-content: space-between;
-      background: var(--paper-2); border: 1px solid var(--line); padding: 1.5rem 1.4rem;
-      text-decoration: none; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-    }
+    .stay-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; margin-top: 2rem; }
+    .stay { display: flex; flex-direction: column; justify-content: space-between; background: var(--paper-2); border: 1px solid var(--line); border-radius: 28px; padding: 1.5rem 1.5rem 1.3rem; text-decoration: none; transition: border-color 0.25s, transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
     .stay:hover { border-color: var(--sage); transform: translateY(-4px); box-shadow: var(--shadow); }
     .stay h3 { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2; }
     .stay p { color: var(--muted); font-size: 0.93rem; margin: 0.4rem 0 1rem; }
-    .stay .go {
-      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-dark);
-      display: inline-flex; align-items: center; gap: 0.4rem;
-    }
-    .stay:hover .go svg { transform: translateX(4px); }
+    .stay .go { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage-dark); display: inline-flex; align-items: center; gap: 0.4rem; }
     .stay .go svg { width: 14px; height: 14px; transition: transform 0.25s; }
+    .stay:hover .go svg { transform: translateX(4px); }
     .tip { text-align: center; color: var(--muted); font-size: 0.92rem; margin-top: 1.8rem; font-style: italic; }
 
-    /* ---------- Fotos ---------- */
+    /* Fotos */
     .photos { text-align: center; }
-    .polaroids { display: flex; justify-content: center; gap: 1rem; margin: 2.2rem 0; perspective: 800px; }
-    .polaroid {
-      width: clamp(90px, 20vw, 140px); aspect-ratio: 4 / 5; background: var(--paper-2);
-      padding: 0.5rem 0.5rem 1.6rem; box-shadow: var(--shadow); border: 1px solid var(--line);
-      transition: transform 0.4s;
-    }
-    .polaroid div {
-      width: 100%; height: 100%; display: grid; place-items: center;
-      background: var(--sage-light); color: var(--sage);
-    }
+    .polaroids { display: flex; justify-content: center; gap: 1rem; margin: 2.2rem 0; }
+    .polaroid { width: clamp(90px, 20vw, 140px); aspect-ratio: 4 / 5; background: var(--paper-2); padding: 0.5rem 0.5rem 1.6rem; box-shadow: var(--shadow); border: 1px solid var(--line); border-radius: 4px; transition: transform 0.6s var(--ease-out); }
+    .polaroid div { width: 100%; height: 100%; display: grid; place-items: center; background: var(--sage-light); color: var(--sage); border-radius: 2px; }
     .polaroid svg { width: 34%; }
     .polaroid:nth-child(1) { transform: rotate(-7deg); }
     .polaroid:nth-child(2) { transform: translateY(-10px) rotate(2deg); }
     .polaroid:nth-child(3) { transform: rotate(8deg); }
     .polaroids:hover .polaroid { transform: rotate(0) translateY(-6px); }
-    .note {
-      max-width: 520px; margin: 0 auto; padding: 1.4rem 1.6rem;
-      border: 1px dashed var(--sage); color: var(--muted); background: var(--paper-2);
-    }
+    .note { max-width: 520px; margin: 0 auto; padding: 1.3rem 1.6rem; border: 1px dashed var(--sage); border-radius: 22px; color: var(--muted); background: var(--paper-2); }
 
-    /* ---------- Peu ---------- */
     footer { text-align: center; padding: 4rem 1.25rem 3rem; }
-    footer .mono { width: 210px; margin: 0 auto; transition: transform 1.2s ease; }
+    footer .mono { width: 210px; margin: 0 auto; transition: transform 1.2s var(--ease-out); }
     footer .mono:hover { transform: rotate(-4deg) scale(1.04); }
     footer .date { font-family: var(--serif); font-size: 1.3rem; margin-top: 0.6rem; letter-spacing: 0.1em; }
     footer .actions { justify-content: center; margin-top: 1.4rem; }
-    .toast {
-      position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, calc(100% + 3rem));
-      background: var(--ink); color: var(--paper); padding: 0.7rem 1.3rem; font-size: 0.88rem;
-      transition: transform 0.35s, visibility 0.35s; z-index: 60; visibility: hidden;
-    }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, calc(100% + 3rem)); visibility: hidden; background: var(--ink); color: var(--paper); padding: 0.7rem 1.3rem; border-radius: 999px; font-size: 0.88rem; transition: transform 0.4s var(--ease-out), visibility 0.4s; z-index: 60; }
     .toast.show { transform: translate(-50%, 0); visibility: visible; }
 
+    @media (hover: none) { .place:hover, .info-card:hover, .stay:hover { transform: none; box-shadow: none; } }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal, .fade-up, .hero-flowers { opacity: 1; transform: none; }
-      html { scroll-behavior: auto; }
+      .pin-ring { animation: none; opacity: 0; }
+      html.js .reveal { opacity: 1; transform: none; transition: none; }
+      .stay-panel.active { animation: none; }
     }
   </style>
 </head>
@@ -351,98 +306,109 @@
     <a href="#inici" class="brand">C <em>&amp;</em> M</a>
     <button class="menu-btn" id="menuBtn" aria-label="Obrir el menú" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul id="menu">
-      <li><a href="#dia">El dia</a></li>
+      <li><a href="#arribar">Com arribar-hi</a></li>
       <li><a href="#practica">Info pràctica</a></li>
       <li><a href="#allotjament">On dormir</a></li>
       <li><a href="#fotos">Fotos</a></li>
     </ul>
   </nav>
 
-  <!-- PORTADA -->
-  <header class="hero" id="inici">
-    <canvas id="petals" aria-hidden="true"></canvas>
-    <div class="hero-top">
-      <img class="hero-flowers left" src="assets/img/flors-esq.png" alt="" width="225" height="240">
-      <img class="hero-flowers right" src="assets/img/flors-dre.png" alt="" width="230" height="244">
-      <p class="kicker fade-up d1">Ens casem</p>
-      <h1 class="fade-up d2">Cristina<span class="amp">&amp;</span>Marc</h1>
-      <p class="hero-date fade-up d3">Dissabte, 19 de juny de 2027<span class="dot">·</span><span class="where">Santa Pau &amp; Olot</span></p>
+  <!-- ===== L'ESCENARI: fer scroll recorre el dia ===== -->
+  <section class="stage" id="inici" aria-label="El recorregut del dia del casament">
+    <div class="stage__pin">
 
-      <div class="countdown fade-up d4" id="countdown" aria-label="Compte enrere fins al casament">
-        <div class="cd-box"><span class="cd-num" id="cd-d"><span>–</span></span><small>dies</small></div>
-        <div class="cd-box"><span class="cd-num" id="cd-h"><span>–</span></span><small>hores</small></div>
-        <div class="cd-box"><span class="cd-num" id="cd-m"><span>–</span></span><small>minuts</small></div>
-        <div class="cd-box"><span class="cd-num" id="cd-s"><span>–</span></span><small>segons</small></div>
+      <div class="world" id="world">
+        <img src="assets/img/paisatge-2x.jpg" width="1344" height="488" fetchpriority="high"
+             alt="Il·lustració en aquarel·la del paisatge de la Garrotxa amb l'església de Sant Miquel Sacot i el restaurant La Moixina">
+        <svg viewBox="0 0 1344 488" aria-hidden="true">
+          <path class="route-ghost" d="M228 212 C 280 232, 330 250, 420 280 S 620 312, 760 314 S 900 310, 950 296 S 1030 268, 1062 256"/>
+          <path class="route-ink" id="route" d="M228 212 C 280 232, 330 250, 420 280 S 620 312, 760 314 S 900 310, 950 296 S 1030 268, 1062 256"/>
+          <g id="pinA" opacity="0"><circle class="pin-ring" cx="228" cy="212" r="9"/><circle class="pin-dot" cx="228" cy="212" r="5" fill="#fdfcf8" stroke="#5b7350" stroke-width="1.6"/></g>
+          <g id="pinB" opacity="0"><circle class="pin-ring" cx="1062" cy="256" r="9"/><circle class="pin-dot" cx="1062" cy="256" r="5" fill="#fdfcf8" stroke="#5b7350" stroke-width="1.6"/></g>
+          <g id="rider" opacity="0"><circle r="10" fill="#fdfcf8" opacity="0.45"/><circle r="4.2" fill="#5b7350" stroke="#fdfcf8" stroke-width="1.6"/></g>
+        </svg>
+      </div>
+
+      <div class="intro" id="intro">
+        <p class="kicker">Ens casem</p>
+        <h1>Cristina<span class="amp">&amp;</span>Marc</h1>
+        <p class="hero-date">Dissabte, 19 de juny de 2027<span class="dot">·</span><span class="where">Santa Pau &amp; Olot</span></p>
+        <div class="countdown" aria-label="Compte enrere fins al casament">
+          <div class="cd-box"><span class="cd-num" id="cd-d">–</span><small>dies</small></div>
+          <div class="cd-box"><span class="cd-num" id="cd-h">–</span><small>hores</small></div>
+          <div class="cd-box"><span class="cd-num" id="cd-m">–</span><small>minuts</small></div>
+          <div class="cd-box"><span class="cd-num" id="cd-s">–</span><small>segons</small></div>
+        </div>
+      </div>
+
+      <img class="fg l" id="fgL" src="assets/img/flors-esq.png" alt="" aria-hidden="true" width="225" height="240">
+      <img class="fg r" id="fgR" src="assets/img/flors-dre.png" alt="" aria-hidden="true" width="230" height="244">
+      <canvas id="petals" aria-hidden="true"></canvas>
+
+      <article class="beat right" id="beatA" aria-hidden="true">
+        <p class="eyebrow">La cerimònia</p>
+        <p class="time">11.30 h</p>
+        <h2>Església de Sant Miquel Sacot</h2>
+        <p>Santa Pau, la Garrotxa. Podeu aparcar al camp del costat de l'església.</p>
+        <div class="actions"><a class="btn soft" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sant+Miquel+de+Sacot+Santa+Pau" target="_blank" rel="noopener" tabindex="-1">Com arribar-hi</a></div>
+      </article>
+
+      <article class="beat left" id="beatB" aria-hidden="true">
+        <p class="eyebrow">Després de la cerimònia</p>
+        <p class="time">Dinar, celebració i ball</p>
+        <h2>Restaurant La Moixina</h2>
+        <p>Olot, la Garrotxa. El ball serà a l'exterior, sobre gespa.</p>
+        <div class="actions"><a class="btn soft" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+La+Moixina+Olot" target="_blank" rel="noopener" tabindex="-1">Com arribar-hi</a></div>
+      </article>
+
+      <p class="route-note" id="routeNote" aria-hidden="true"><span>El camí</span>De Sant Miquel Sacot a La Moixina</p>
+
+      <div class="outro" id="outro" aria-hidden="true">
+        <p>Us hi <em>esperem</em></p>
+        <small>19 · 06 · 2027</small>
+      </div>
+
+      <div class="steps" id="steps" aria-hidden="true">
+        <span class="on">Benvinguts</span><span class="bar"><i id="bar1"></i></span>
+        <span>Cerimònia</span><span class="bar"><i id="bar2"></i></span>
+        <span>Celebració</span>
       </div>
     </div>
+  </section>
 
-    <div class="landscape-wrap">
-      <img class="landscape" id="landscape" src="assets/img/paisatge.jpg" width="1344" height="488"
-           alt="Il·lustració en aquarel·la del paisatge de la Garrotxa amb l'església de Sant Miquel Sacot i el restaurant La Moixina">
-      <a href="#dia" class="scroll-cue" aria-label="Baixar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
-      </a>
-    </div>
-  </header>
-
-  <!-- EL DIA -->
-  <section id="dia">
+  <!-- ===== COM ARRIBAR-HI ===== -->
+  <section class="block" id="arribar">
     <div class="wrap">
       <div class="section-head reveal">
         <img src="assets/img/divisor-flor.png" alt="" width="210" height="60">
-        <h2>El dia</h2>
-        <p class="lead">Ens farà molta il·lusió compartir aquest dia amb vosaltres.</p>
+        <h2>Com arribar-hi</h2>
+        <p class="lead">Toqueu cada lloc per veure'l al mapa.</p>
       </div>
 
-      <div class="timeline">
-        <article class="stop reveal">
-          <div class="stop-img"><img src="assets/img/esglesia.jpg" alt="Il·lustració de l'església de Sant Miquel Sacot" width="370" height="226" loading="lazy"></div>
-          <div>
-            <span class="stop-time">11.30 h</span>
-            <p class="label">La cerimònia</p>
-            <h3>Església de Sant Miquel Sacot</h3>
-            <p>Santa Pau, la Garrotxa</p>
-            <div class="actions">
-              <button class="btn soft" data-map="0">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                Veure al mapa
-              </button>
-              <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sant+Miquel+de+Sacot+Santa+Pau" target="_blank" rel="noopener">Com arribar-hi</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="stop reveal">
-          <div class="stop-img"><img src="assets/img/restaurant.jpg" alt="Il·lustració del restaurant La Moixina" width="373" height="226" loading="lazy"></div>
-          <div>
-            <span class="stop-time">Després de la cerimònia</span>
-            <p class="label">Dinar, celebració i ball</p>
-            <h3>Restaurant La Moixina</h3>
-            <p>Olot, la Garrotxa</p>
-            <div class="actions">
-              <button class="btn soft" data-map="1">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                Veure al mapa
-              </button>
-              <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+La+Moixina+Olot" target="_blank" rel="noopener">Com arribar-hi</a>
-            </div>
-          </div>
-        </article>
+      <div class="places reveal" role="tablist" aria-label="Llocs">
+        <button class="place" role="tab" aria-selected="true" data-tab="0">
+          <img src="assets/img/esglesia.jpg" alt="" width="370" height="226" loading="lazy">
+          <span><span class="eyebrow">11.30 h · Cerimònia</span><strong>Església de Sant Miquel Sacot</strong><small>Santa Pau</small></span>
+        </button>
+        <button class="place" role="tab" aria-selected="false" data-tab="1">
+          <img src="assets/img/restaurant.jpg" alt="" width="373" height="226" loading="lazy">
+          <span><span class="eyebrow">Dinar, celebració i ball</span><strong>Restaurant La Moixina</strong><small>Olot</small></span>
+        </button>
       </div>
 
-      <div class="map-box reveal" id="mapa">
-        <div class="tabs" role="tablist" aria-label="Mapa">
-          <button class="tab" role="tab" aria-selected="true" data-tab="0">L'església</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="1">El restaurant</button>
-        </div>
-        <div class="map-frame">
-          <iframe id="mapFrame" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                  data-src="https://maps.google.com/maps?q=Sant+Miquel+de+Sacot,+Santa+Pau&amp;z=14&amp;output=embed"></iframe>
-        </div>
+      <div class="map-frame reveal">
+        <iframe id="mapFrame" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                data-src="https://maps.google.com/maps?q=Sant+Miquel+de+Sacot,+Santa+Pau&amp;z=14&amp;output=embed"></iframe>
+      </div>
+      <div class="actions map-actions reveal">
+        <a class="btn" id="dirBtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sant+Miquel+de+Sacot+Santa+Pau" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span id="dirLabel">Indicacions fins a l'església</span>
+        </a>
       </div>
 
       <div class="calendar reveal">
-        <p>Guardeu-vos la data!</p>
+        <p>Guardeu-vos la data</p>
         <div class="actions">
           <a class="btn soft" id="gcal" target="_blank" rel="noopener" href="#">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
@@ -457,15 +423,14 @@
     </div>
   </section>
 
-  <!-- INFO PRÀCTICA -->
-  <section class="tint" id="practica">
+  <!-- ===== INFO PRÀCTICA ===== -->
+  <section class="block tint" id="practica">
     <div class="wrap">
       <div class="section-head reveal">
         <img src="assets/img/divisor.png" alt="" width="226" height="50">
         <h2>Informació pràctica</h2>
         <p class="lead">Algunes coses que us poden ser útils per gaudir del dia.</p>
       </div>
-
       <div class="info-grid">
         <article class="info-card reveal">
           <div class="art"><img class="small" src="assets/img/aparcament.png" alt="" width="94" height="48" loading="lazy"></div>
@@ -488,8 +453,8 @@
     <img class="corner br" src="assets/img/branca-dre.png" alt="" width="118" height="128" loading="lazy">
   </section>
 
-  <!-- ON DORMIR -->
-  <section id="allotjament">
+  <!-- ===== ON DORMIR ===== -->
+  <section class="block" id="allotjament">
     <div class="wrap">
       <div class="section-head reveal">
         <img src="assets/img/divisor-flor.png" alt="" width="210" height="60">
@@ -535,17 +500,16 @@
           <span class="go">Veure al mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
-
       <p class="tip reveal">Us recomanem reservar amb temps.</p>
     </div>
   </section>
 
-  <!-- FOTOS -->
-  <section class="tint photos" id="fotos">
+  <!-- ===== FOTOS ===== -->
+  <section class="block tint photos" id="fotos">
     <div class="wrap">
       <div class="section-head reveal">
         <img src="assets/img/divisor.png" alt="" width="226" height="50">
-        <h2>Les vostres fotos</h2>
+        <h2>Les vostres <em>fotos</em></h2>
         <p class="lead">Ens encantarà veure el dia a través dels vostres ulls. Podreu penjar-hi les fotos i els vídeos que feu durant el casament.</p>
       </div>
       <div class="polaroids reveal" aria-hidden="true">
@@ -570,164 +534,283 @@
 
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
   <script>
+  (() => {
     const $ = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* Navegació: fons en fer scroll, menú mòbil i secció activa */
+    /* ---------- Matemàtica del scroll ---------- */
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const range = (v, a, b) => clamp((v - a) / (b - a));
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const easeOut = (t) => 1 - (1 - t) ** 3;
+
+    /* ---------- Un sol bucle per a tota la pàgina ---------- */
+    const subs = new Set();
+    let lenis = null;
+    if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+    const loop = (time) => { lenis && lenis.raf(time); subs.forEach((fn) => fn(time)); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    const scrollToTarget = (el) => {
+      if (!el) return;
+      if (lenis) lenis.scrollTo(el, { duration: 1.6, offset: el.id === "inici" ? 0 : -60 });
+      else el.scrollIntoView();
+    };
+
+    /* ---------- Navegació ---------- */
     const nav = $("#nav"), menuBtn = $("#menuBtn");
-    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
-    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+    subs.add(() => nav.classList.toggle("scrolled", window.scrollY > 40));
+    const closeMenu = () => { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); document.body.style.overflow = ""; lenis && lenis.start(); };
     menuBtn.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", open);
       document.body.style.overflow = open ? "hidden" : "";
+      if (lenis) open ? lenis.stop() : lenis.start();
     });
-    $$("#menu a").forEach(a => a.addEventListener("click", () => {
-      nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); document.body.style.overflow = "";
+    $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+      const el = document.querySelector(a.getAttribute("href"));
+      if (!el) return;
+      e.preventDefault(); closeMenu(); scrollToTarget(el);
     }));
     const links = $$("#menu a");
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    ["dia", "practica", "allotjament", "fotos"].forEach(id => spy.observe(document.getElementById(id)));
+    const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    ["arribar", "practica", "allotjament", "fotos"].forEach((id) => spy.observe(document.getElementById(id)));
 
-    /* Compte enrere (11.30 h, hora d'estiu peninsular) */
+    /* ---------- Compte enrere (11.30 h, hora d'estiu) ---------- */
     const target = new Date("2027-06-19T11:30:00+02:00").getTime();
-    const cells = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
-    const setCell = (el, v) => {
-      v = String(v).padStart(2, "0");
-      if (el.textContent === v) return;
-      el.innerHTML = "<span>" + v + "</span>";
-      el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
-    };
-    function tick() {
+    const cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
+    const pad = (v) => String(v).padStart(2, "0");
+    const tick = () => {
       const diff = target - Date.now();
-      if (diff <= 0) {
-        $("#countdown").innerHTML = '<p style="font-family:var(--serif);font-size:1.8rem">Avui és el gran dia!</p>';
-        return clearInterval(timer);
-      }
-      setCell(cells.d, Math.floor(diff / 864e5));
-      setCell(cells.h, Math.floor(diff % 864e5 / 36e5));
-      setCell(cells.m, Math.floor(diff % 36e5 / 6e4));
-      setCell(cells.s, Math.floor(diff % 6e4 / 1e3));
-    }
+      if (diff <= 0) { $(".countdown").innerHTML = '<p style="font-family:var(--serif);font-size:1.7rem">Avui és el gran dia!</p>'; return clearInterval(timer); }
+      cd.d.textContent = Math.floor(diff / 864e5);
+      cd.h.textContent = pad(Math.floor(diff % 864e5 / 36e5));
+      cd.m.textContent = pad(Math.floor(diff % 36e5 / 6e4));
+      cd.s.textContent = pad(Math.floor(diff % 6e4 / 1e3));
+    };
     const timer = setInterval(tick, 1000); tick();
 
-    /* Paral·laxi suau del paisatge */
-    const land = $("#landscape");
-    if (!reduceMotion) {
-      window.addEventListener("scroll", () => {
-        const y = window.scrollY;
-        if (y < window.innerHeight * 1.2) land.style.transform = "translateY(" + (y * 0.12) + "px)";
-      }, { passive: true });
-    }
-
-    /* Aparició en fer scroll */
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    $$(".reveal").forEach(el => io.observe(el));
-
-    /* Mapa amb pestanyes (es carrega només quan s'hi arriba) */
-    const maps = [
-      "https://maps.google.com/maps?q=Sant+Miquel+de+Sacot,+Santa+Pau&z=14&output=embed",
-      "https://maps.google.com/maps?q=Restaurant+La+Moixina,+Olot&z=14&output=embed"
-    ];
-    const frame = $("#mapFrame"), mapTabs = $$("[data-tab]");
-    const showMap = i => {
-      mapTabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab == i));
-      frame.src = maps[i];
+    /* =========================================================
+       L'escenari. Cada moment és una finestra de progrés (0–1):
+       0.00–0.10  benvinguda: noms, data i compte enrere
+       0.05–0.20  el títol s'esvaeix; les flors s'aparten
+       0.08–0.30  la càmera baixa fins a l'església
+       0.27–0.46  targeta de la cerimònia
+       0.46–0.76  el camí es dibuixa i la càmera el segueix fins a La Moixina
+       0.74–0.90  targeta de la celebració
+       0.88–1.00  la càmera s'allunya: «Us hi esperem»
+       ========================================================= */
+    const BEATS = {
+      titleOut: [0.05, 0.17], flowers: [0.03, 0.22], diveIn: [0.08, 0.3],
+      cardA: [0.27, 0.32, 0.42, 0.47], route: [0.46, 0.76],
+      cardB: [0.74, 0.79, 0.87, 0.91], pullBack: [0.88, 0.99], outro: [0.92, 0.99]
     };
+    const W = 1344, H = 488;
+    const stage = $("#inici"), world = $("#world"), intro = $("#intro"), outro = $("#outro");
+    const fgL = $("#fgL"), fgR = $("#fgR"), petalsCanvas = $("#petals");
+    const route = $("#route"), rider = $("#rider"), pinA = $("#pinA"), pinB = $("#pinB");
+    const beatA = $("#beatA"), beatB = $("#beatB"), routeNote = $("#routeNote");
+    const stepLabels = $$("#steps > span:not(.bar)"), bar1 = $("#bar1"), bar2 = $("#bar2");
+    const L = route.getTotalLength();
+    route.style.strokeDasharray = L; route.style.strokeDashoffset = L;
+
+    let vw = innerWidth, vh = innerHeight;
+    addEventListener("resize", () => { vw = innerWidth; vh = innerHeight; last = -1; });
+
+    // Càmera: punt del món (cx, cy) que es col·loca al punt de pantalla (ax, ay), amb escala s
+    const cameras = () => {
+      const portrait = vw / vh < 0.95;
+      if (portrait) {
+        const sWide = vw / (W * 0.7), sZoom = Math.min(vh * 0.5 / H, vw / 300);
+        return {
+          wide: { cx: W / 2 + 20, cy: H / 2, ax: vw / 2, ay: vh * 0.645, s: sWide },
+          church: { cx: 262, cy: 160, ax: vw / 2, ay: vh * 0.36, s: sZoom },
+          rest: { cx: 1050, cy: 215, ax: vw / 2, ay: vh * 0.36, s: sZoom }
+        };
+      }
+      const sWide = Math.min(vw / W, vh * 0.64 / H);
+      const sZoom = Math.max(vw / 760, vh / H);
+      return {
+        wide: { cx: W / 2, cy: H / 2, ax: vw / 2, ay: vh - H * sWide / 2, s: sWide },
+        church: { cx: 262, cy: 165, ax: vw * 0.33, ay: vh * 0.5, s: sZoom },
+        rest: { cx: 1050, cy: 220, ax: vw * 0.67, ay: vh * 0.5, s: sZoom }
+      };
+    };
+    const mix = (A, B, t) => ({
+      cx: lerp(A.cx, B.cx, t), cy: lerp(A.cy, B.cy, t), ax: lerp(A.ax, B.ax, t), ay: lerp(A.ay, B.ay, t),
+      s: Math.exp(lerp(Math.log(A.s), Math.log(B.s), t))
+    });
+    const place = (c) => {
+      let tx = c.ax - c.cx * c.s, ty = c.ay - c.cy * c.s;
+      if (W * c.s >= vw) tx = clamp(tx, vw - W * c.s, 0);
+      if (H * c.s >= vh) ty = clamp(ty, vh - H * c.s, 0);
+      world.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${c.s.toFixed(4)})`;
+    };
+    const showCard = (el, p, [a, b, c, d]) => {
+      const t = easeOut(range(p, a, b)) * (1 - smooth(range(p, c, d)));
+      const portrait = vw / vh < 0.95 || vw <= 760;
+      const y = (1 - t) * 24;
+      el.style.opacity = t.toFixed(3);
+      el.style.transform = portrait ? `translate3d(0, ${y}px, 0)` : `translate3d(0, calc(-50% + ${y}px), 0)`;
+      const on = t > 0.6;
+      el.style.pointerEvents = on ? "auto" : "none";
+      if (el._on !== on) { el._on = on; el.setAttribute("aria-hidden", !on); el.querySelectorAll("a").forEach((a) => a.tabIndex = on ? 0 : -1); }
+      return t;
+    };
+
+    let last = -1, step = -1, petalsOn = true;
+    subs.add(() => {
+      const rect = stage.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > vh) { petalsOn = false; return; }
+      const p = clamp(-rect.top / Math.max(1, rect.height - vh));
+      if (Math.abs(p - last) < 0.00005) return;
+      last = p;
+
+      // Càmera
+      const C = cameras();
+      let cam;
+      if (p < BEATS.route[0]) cam = mix(C.wide, C.church, smooth(range(p, ...BEATS.diveIn)));
+      else if (p < BEATS.pullBack[0]) cam = mix(C.church, C.rest, smooth(range(p, ...BEATS.route)));
+      else cam = mix(C.rest, C.wide, smooth(range(p, ...BEATS.pullBack)));
+      place(cam);
+
+      // Benvinguda: s'esvaeix cap amunt i es desenfoca
+      const tOut = easeOut(range(p, ...BEATS.titleOut));
+      intro.style.opacity = (1 - tOut).toFixed(3);
+      intro.style.transform = `translate3d(0, ${-tOut * 8}vh, 0)`;
+      intro.style.filter = tOut > 0.01 && tOut < 0.99 ? `blur(${tOut * 8}px)` : "";
+      intro.style.visibility = tOut >= 0.999 ? "hidden" : "";
+
+      // Les flors (la capa més propera) s'aparten cap als costats
+      const f = easeOut(range(p, ...BEATS.flowers));
+      fgL.style.transform = `translate3d(${-f * 42}vw, ${-f * 10}vh, 0) rotate(${-f * 18}deg) scale(${1 + f * 0.9})`;
+      fgR.style.transform = `translate3d(${f * 42}vw, ${-f * 10}vh, 0) rotate(${f * 18}deg) scale(${1 + f * 0.9})`;
+      fgL.style.opacity = fgR.style.opacity = (1 - range(p, 0.12, 0.22)).toFixed(3);
+      petalsOn = p < 0.2;
+      petalsCanvas.style.opacity = (1 - range(p, 0.08, 0.2)).toFixed(3);
+
+      // Targetes i marcadors
+      const a = showCard(beatA, p, BEATS.cardA);
+      const b = showCard(beatB, p, BEATS.cardB);
+      pinA.setAttribute("opacity", Math.max(a, range(p, 0.27, 0.3) * (p < 0.9 ? 1 : 1 - range(p, 0.9, 0.96))).toFixed(3));
+      pinB.setAttribute("opacity", (b > 0 ? 1 : range(p, 0.73, 0.76)) * (1 - range(p, 0.9, 0.96)));
+
+      // El camí es dibuixa i el punt el recorre
+      const k = smooth(range(p, ...BEATS.route));
+      route.style.strokeDashoffset = (L * (1 - k)).toFixed(2);
+      const pt = route.getPointAtLength(L * k);
+      rider.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+      rider.setAttribute("opacity", (range(p, 0.44, 0.47) * (1 - range(p, 0.9, 0.96))).toFixed(3));
+
+      // Rètol del camí
+      routeNote.style.opacity = (easeOut(range(p, 0.49, 0.54)) * (1 - range(p, 0.7, 0.74))).toFixed(3);
+
+      // Comiat
+      const o = easeOut(range(p, ...BEATS.outro));
+      outro.style.opacity = o.toFixed(3);
+      outro.style.transform = `translate3d(0, ${(1 - o) * 20}px, 0)`;
+
+      // Indicador de progrés: només quan canvia el pas
+      bar1.style.transform = `scaleX(${range(p, 0.08, 0.3).toFixed(3)})`;
+      bar2.style.transform = `scaleX(${range(p, 0.46, 0.76).toFixed(3)})`;
+      const s = p < 0.27 ? 0 : p < 0.74 ? 1 : 2;
+      if (s !== step) { step = s; stepLabels.forEach((el, i) => el.classList.toggle("on", i === s)); }
+    });
+
+    /* ---------- Pètals (només a la benvinguda, i mai amb moviment reduït) ---------- */
+    (() => {
+      if (reduced) { petalsCanvas.remove(); return; }
+      const ctx = petalsCanvas.getContext("2d");
+      let w = 0, h = 0, list = [];
+      const size = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        w = vw; h = vh; petalsCanvas.width = w * dpr; petalsCanvas.height = h * dpr;
+        petalsCanvas.style.width = w + "px"; petalsCanvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const make = (top) => ({
+        x: Math.random() * w, y: top ? -20 : Math.random() * h, r: 4 + Math.random() * 5,
+        sp: 0.25 + Math.random() * 0.5, sw: Math.random() * 6.3, rot: Math.random() * 3.1, vr: (Math.random() - 0.5) * 0.02,
+        c: Math.random() < 0.7 ? "253,250,240" : "214,226,200"
+      });
+      size(); addEventListener("resize", size);
+      for (let i = 0; i < (w < 700 ? 10 : 18); i++) list.push(make(false));
+      subs.add(() => {
+        if (!petalsOn) return;
+        ctx.clearRect(0, 0, w, h);
+        list.forEach((q, i) => {
+          q.y += q.sp; q.sw += 0.012; q.x += Math.sin(q.sw) * 0.4; q.rot += q.vr;
+          if (q.y > h + 20) list[i] = make(true);
+          ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot);
+          ctx.beginPath(); ctx.ellipse(0, 0, q.r, q.r * 0.6, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${q.c},0.92)`; ctx.shadowColor = "rgba(90,100,80,0.25)"; ctx.shadowBlur = 3;
+          ctx.fill(); ctx.restore();
+        });
+      });
+    })();
+
+    /* ---------- Aparició de les seccions ---------- */
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    $$(".reveal").forEach((el) => io.observe(el));
+
+    /* ---------- Mapa: es carrega en arribar-hi ---------- */
+    const maps = [
+      { src: "https://maps.google.com/maps?q=Sant+Miquel+de+Sacot,+Santa+Pau&z=14&output=embed",
+        dir: "https://www.google.com/maps/dir/?api=1&destination=Sant+Miquel+de+Sacot+Santa+Pau", label: "Indicacions fins a l'església" },
+      { src: "https://maps.google.com/maps?q=Restaurant+La+Moixina,+Olot&z=14&output=embed",
+        dir: "https://www.google.com/maps/dir/?api=1&destination=Restaurant+La+Moixina+Olot", label: "Indicacions fins al restaurant" }
+    ];
+    const frame = $("#mapFrame"), places = $$("[data-tab]");
     new IntersectionObserver((entries, obs) => {
-      if (entries[0].isIntersecting && !frame.src) { frame.src = frame.dataset.src; obs.disconnect(); }
-    }, { rootMargin: "300px" }).observe(frame);
-    mapTabs.forEach(t => t.addEventListener("click", () => showMap(t.dataset.tab)));
-    $$("[data-map]").forEach(b => b.addEventListener("click", () => {
-      showMap(b.dataset.map);
-      $("#mapa").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      if (entries[0].isIntersecting && !frame.getAttribute("src")) { frame.src = frame.dataset.src; obs.disconnect(); }
+    }, { rootMargin: "400px" }).observe(frame);
+    places.forEach((b) => b.addEventListener("click", () => {
+      const m = maps[b.dataset.tab];
+      places.forEach((x) => x.setAttribute("aria-selected", x === b));
+      frame.src = m.src; $("#dirBtn").href = m.dir; $("#dirLabel").textContent = m.label;
     }));
 
-    /* Allotjament: pestanyes Santa Pau / Olot */
+    /* ---------- Allotjament ---------- */
     const stayTabs = $$("[data-stay]");
-    stayTabs.forEach(t => t.addEventListener("click", () => {
-      stayTabs.forEach(x => x.setAttribute("aria-selected", x === t));
-      $$(".stay-panel").forEach(p => p.classList.toggle("active", p.id === t.dataset.stay));
+    stayTabs.forEach((t) => t.addEventListener("click", () => {
+      stayTabs.forEach((x) => x.setAttribute("aria-selected", x === t));
+      $$(".stay-panel").forEach((pnl) => pnl.classList.toggle("active", pnl.id === t.dataset.stay));
     }));
 
-    /* Afegir al calendari (dia sencer, amb l'hora de la cerimònia a la descripció) */
+    /* ---------- Calendari (dia sencer; l'hora de la cerimònia va a la descripció) ---------- */
     const ev = {
       title: "Casament de Cristina i Marc",
       details: "Cerimònia a les 11.30 h a l'església de Sant Miquel Sacot (Santa Pau). Després, dinar, celebració i ball al Restaurant La Moixina (Olot).",
       location: "Església de Sant Miquel Sacot, Santa Pau"
     };
-    $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-      + "&text=" + encodeURIComponent(ev.title)
-      + "&dates=20270619/20270620"
-      + "&details=" + encodeURIComponent(ev.details)
-      + "&location=" + encodeURIComponent(ev.location);
+    $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.title)
+      + "&dates=20270619/20270620&details=" + encodeURIComponent(ev.details) + "&location=" + encodeURIComponent(ev.location);
     $("#ics").addEventListener("click", () => {
-      const esc = s => s.replace(/([,;])/g, "\\$1");
-      const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Cristina i Marc//Casament//CA", "BEGIN:VEVENT",
-        "UID:casament-cristina-marc-20270619", "DTSTAMP:20261210T000000Z",
-        "DTSTART;VALUE=DATE:20270619", "DTEND;VALUE=DATE:20270620",
-        "SUMMARY:" + esc(ev.title), "DESCRIPTION:" + esc(ev.details), "LOCATION:" + esc(ev.location),
-        "END:VEVENT", "END:VCALENDAR"
-      ].join("\r\n");
+      const esc = (s) => s.replace(/([,;])/g, "\\$1");
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Cristina i Marc//Casament//CA", "BEGIN:VEVENT",
+        "UID:casament-cristina-marc-20270619", "DTSTAMP:20261210T000000Z", "DTSTART;VALUE=DATE:20270619", "DTEND;VALUE=DATE:20270620",
+        "SUMMARY:" + esc(ev.title), "DESCRIPTION:" + esc(ev.details), "LOCATION:" + esc(ev.location), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
       a.download = "casament-cristina-marc.ics"; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
 
-    /* Compartir */
-    const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
+    /* ---------- Compartir ---------- */
+    const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
     $("#share").addEventListener("click", async () => {
       const data = { title: "Cristina & Marc · 19 de juny de 2027", url: location.href };
       if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
       else { try { await navigator.clipboard.writeText(location.href); toast("Enllaç copiat!"); } catch (e) { toast(location.href); } }
     });
-
-    /* Pètals que cauen a la portada */
-    (function petals() {
-      if (reduceMotion) return;
-      const c = $("#petals"), ctx = c.getContext("2d"), hero = $(".hero");
-      let W, H, list = [], running = true;
-      const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = hero.clientWidth; H = hero.clientHeight;
-        c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-      const make = (top) => ({
-        x: Math.random() * W, y: top ? -20 : Math.random() * H,
-        r: 4 + Math.random() * 5, sp: 0.25 + Math.random() * 0.5,
-        sw: Math.random() * Math.PI * 2, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.02,
-        hue: Math.random() < 0.7 ? "253,250,240" : "214,226,200"
-      });
-      resize(); window.addEventListener("resize", resize);
-      const n = W < 700 ? 10 : 18;
-      for (let i = 0; i < n; i++) list.push(make(false));
-      new IntersectionObserver(e => { running = e[0].isIntersecting; if (running) requestAnimationFrame(draw); }).observe(hero);
-      function draw() {
-        if (!running) return;
-        ctx.clearRect(0, 0, W, H);
-        list.forEach((p, i) => {
-          p.y += p.sp; p.sw += 0.012; p.x += Math.sin(p.sw) * 0.4; p.rot += p.vr;
-          if (p.y > H + 20) list[i] = make(true);
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-          ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(" + p.hue + ",0.9)"; ctx.shadowColor = "rgba(90,100,80,0.25)"; ctx.shadowBlur = 3;
-          ctx.fill(); ctx.restore();
-        });
-        requestAnimationFrame(draw);
-      }
-      requestAnimationFrame(draw);
-    })();
+  })();
   </script>
 </body>
 </html>
