@@ -324,7 +324,7 @@
 
       <article class="beat right" id="beatA" aria-hidden="true">
         <p class="eyebrow">La cerimònia</p>
-        <p class="time">11.30 h</p>
+        <p class="time">a 2/4 de 12 h</p>
         <h2>Església de Sant Miquel Sacot</h2>
         <p>Santa Pau, la Garrotxa. Podeu aparcar al camp del costat de l'església.</p>
         <div class="actions"><a class="btn soft" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sant+Miquel+de+Sacot+Santa+Pau" target="_blank" rel="noopener" tabindex="-1">Com arribar-hi</a></div>
@@ -371,7 +371,7 @@
       <div class="places reveal" role="tablist" aria-label="Llocs">
         <button class="place" role="tab" aria-selected="true" data-tab="0">
           <img src="assets/img/esglesia-mini.webp" alt="" width="360" height="270" loading="lazy">
-          <span><span class="eyebrow">11.30 h · Cerimònia</span><strong>Església de Sant Miquel Sacot</strong><small>Santa Pau</small></span>
+          <span><span class="eyebrow">2/4 de 12 h · Cerimònia</span><strong>Església de Sant Miquel Sacot</strong><small>Santa Pau</small></span>
         </button>
         <button class="place" role="tab" aria-selected="false" data-tab="1">
           <img src="assets/img/moixina-mini.webp" alt="" width="360" height="270" loading="lazy">
@@ -564,7 +564,7 @@
     }), { rootMargin: "-45% 0px -50% 0px" });
     ["arribar", "practica", "allotjament", "fotos"].forEach((id) => spy.observe(document.getElementById(id)));
 
-    /* ---------- Compte enrere (11.30 h, hora d'estiu) ---------- */
+    /* ---------- Compte enrere (2/4 de 12 h, hora d'estiu) ---------- */
     const target = new Date("2027-06-19T11:30:00+02:00").getTime();
     const cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
     const pad = (v) => String(v).padStart(2, "0");
@@ -800,7 +800,7 @@
     /* ---------- Calendari (dia sencer; l'hora de la cerimònia va a la descripció) ---------- */
     const ev = {
       title: "Casament de Cristina i Marc",
-      details: "Cerimònia a les 11.30 h a l'església de Sant Miquel Sacot (Santa Pau). Després, dinar, celebració i ball al Restaurant La Moixina (Olot).",
+      details: "Cerimònia a 2/4 de 12 h a l'església de Sant Miquel Sacot (Santa Pau). Després, dinar, celebració i ball al Restaurant La Moixina (Olot).",
       location: "Església de Sant Miquel Sacot, Santa Pau"
     };
     $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.title)
