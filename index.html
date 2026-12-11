@@ -169,6 +169,10 @@
       .j-label { font-size: 0.54rem; letter-spacing: 0.06em; }
     }
 
+    /* Marques dels moments del recorregut: en pantalles tàctils, cada gest avança un moment */
+    .snap { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+    @media (hover: none) and (pointer: coarse) { .stage { overscroll-behavior-y: contain; } }
+
     /* Sense JavaScript: el recorregut es mostra com una pàgina normal */
     html:not(.js) .stage { height: auto; }
     html:not(.js) .stage__pin { position: relative; height: auto; overflow: visible; padding-bottom: 2rem; }
@@ -289,6 +293,12 @@
 
   <!-- ===== L'ESCENARI: fer scroll recorre el dia ===== -->
   <section class="stage" id="inici" aria-label="El recorregut del dia del casament">
+    <span class="snap" style="top: 0"></span>
+    <span class="snap" style="top: calc(0.2 * 620svh)"></span>
+    <span class="snap" style="top: calc(0.36 * 620svh)"></span>
+    <span class="snap" style="top: calc(0.605 * 620svh)"></span>
+    <span class="snap" style="top: calc(0.815 * 620svh)"></span>
+    <span class="snap" style="top: calc(0.99 * 620svh)"></span>
     <div class="stage__pin">
 
       <div class="world" id="world">
@@ -536,9 +546,11 @@
     requestAnimationFrame(loop);
     const scrollToTarget = (el) => {
       if (!el) return;
+      stepAnim = null;
       if (lenis) lenis.scrollTo(el, { duration: 1.6, offset: el.id === "inici" ? 0 : -60 });
       else el.scrollIntoView();
     };
+    let stepAnim = null;
 
     /* ---------- Navegació ---------- */
     const nav = $("#nav"), menuBtn = $("#menuBtn");
@@ -731,6 +743,66 @@
       outro.style.opacity = o.toFixed(3);
       outro.style.transform = `translate3d(0, ${(1 - o) * 20}px, 0)`;
     });
+
+    /* ---------- Pantalles tàctils: un gest = un moment del recorregut ----------
+       Amb el dit, un gest ràpid podia recórrer diverses pantalles i saltar-se moments.
+       Dins l'escenari, el gest el gestionem nosaltres: mentre arrossegues, l'escena segueix
+       el dit; en deixar-lo anar, avancem (o retrocedim) exactament un moment, amb animació.
+       Fora de l'escenari, l'scroll és el normal del mòbil. */
+    (() => {
+      if (!matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+      const marks = $$(".snap"), arribar = $("#arribar");
+      let stops = [];
+      const measure = () => { stops = marks.map((m) => Math.round(stage.offsetTop + m.offsetTop)).concat(Math.round(arribar.offsetTop)); };
+      measure(); addEventListener("resize", measure); addEventListener("load", measure);
+      const last = () => stops[stops.length - 1];
+      const nearest = (y) => stops.reduce((b, v, i) => (Math.abs(v - y) < Math.abs(stops[b] - y) ? i : b), 0);
+      const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+      const goTo = (i) => {
+        i = clamp(i, 0, stops.length - 1);
+        const from = window.scrollY, to = stops[i];
+        if (reduced) { window.scrollTo(0, to); stepAnim = null; return; }
+        stepAnim = { from, to, i, t0: performance.now(), dur: clamp(Math.abs(to - from) * 0.75, 500, 1100) };
+      };
+      subs.add((now) => {
+        if (!stepAnim) return;
+        const t = clamp((now - stepAnim.t0) / stepAnim.dur);
+        window.scrollTo(0, Math.round(lerp(stepAnim.from, stepAnim.to, inOut(t))));
+        if (t >= 1) stepAnim = null;
+      });
+
+      let y0 = 0, s0 = 0, yLast = 0, tLast = 0, vel = 0, engaged = null;
+      addEventListener("touchstart", (e) => {
+        if (e.touches.length > 1 || nav.classList.contains("open")) { engaged = false; return; }
+        y0 = yLast = e.touches[0].clientY; tLast = e.timeStamp; vel = 0; s0 = window.scrollY; engaged = null;
+      }, { passive: true });
+      addEventListener("touchmove", (e) => {
+        if (engaged === false || e.touches.length > 1) return;
+        const y = e.touches[0].clientY, dy = y0 - y;            // dy > 0: avançar (baixar)
+        if (engaged === null) {
+          if (Math.abs(dy) < 6) return;
+          // Actuem si som dins l'escenari, o just a l'inici de «Com arribar-hi» i tornem enrere
+          engaged = s0 < last() - 2 || (s0 <= last() + 2 && dy < 0);
+          if (!engaged) return;
+        }
+        if (e.cancelable) e.preventDefault();
+        if (!stepAnim) window.scrollTo(0, clamp(s0 + dy, 0, last()));   // l'escena segueix el dit
+        vel = (yLast - y) / Math.max(1, e.timeStamp - tLast); yLast = y; tLast = e.timeStamp;
+      }, { passive: false });
+      addEventListener("touchend", () => {
+        if (!engaged) { engaged = null; return; }
+        const dy = y0 - yLast;
+        const dir = dy > 40 || vel > 0.3 ? 1 : dy < -40 || vel < -0.3 ? -1 : 0;
+        let i;
+        if (stepAnim) i = stepAnim.i + dir;                            // gest durant l'animació: un moment més
+        else if (dir > 0) i = stops.findIndex((v) => v > s0 + 4);       // el moment següent
+        else if (dir < 0) i = stops.length - 1 - [...stops].reverse().findIndex((v) => v < s0 - 4);  // l'anterior
+        else i = nearest(window.scrollY);                               // gest curt: tornem al més proper
+        if (i < 0 || i >= stops.length) i = nearest(window.scrollY);
+        goTo(i);
+        engaged = null;
+      }, { passive: true });
+    })();
 
     /* ---------- Pètals (només a la benvinguda, i mai amb moviment reduït) ---------- */
     (() => {
