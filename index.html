@@ -239,8 +239,11 @@
     .place strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.15; }
     .place small { color: var(--muted); font-size: 0.85rem; }
     @media (max-width: 700px) { .places { grid-template-columns: 1fr; } }
-    .map-frame { margin-top: 1.2rem; aspect-ratio: 16 / 8; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); box-shadow: var(--shadow); }
-    .map-frame iframe { width: 100%; height: 100%; border: 0; filter: saturate(0.75) sepia(0.08); }
+    .map-frame { position: relative; margin-top: 1.2rem; aspect-ratio: 16 / 8; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--sage-light); box-shadow: var(--shadow); }
+    .map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(0.75) sepia(0.08);
+      opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+    .map-frame iframe.on.ready { opacity: 1; pointer-events: auto; z-index: 1; }
+    .map-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-family: var(--sans); font-weight: 300; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     @media (max-width: 700px) { .map-frame { aspect-ratio: 1 / 1; } }
     .map-actions { justify-content: center; margin-top: 1.2rem; }
     .calendar { margin: 3.5rem auto 0; text-align: center; padding: 2rem 1.5rem; border: 1px solid var(--line); border-radius: 28px; background: var(--paper-2); max-width: 620px; }
@@ -425,9 +428,13 @@
       </div>
 
       <div class="map-frame reveal">
-        <iframe id="mapFrame" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        <p class="map-wait" aria-hidden="true">Carregant el mapa…</p>
+        <iframe class="on" title="Mapa de l'església de Sant Miquel Sacot" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
                 sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11826!2d2.5321146!3d42.1392513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12bac922bf39e969%3A0xb544f68f71a6259a!2sSant%20Miquel%20Sacot!5e0!3m2!1sca!2ses!4v1765476000000!5m2!1sca!2ses"></iframe>
+        <iframe title="Mapa del Restaurant La Moixina" referrerpolicy="no-referrer-when-downgrade" allowfullscreen tabindex="-1" aria-hidden="true"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5913!2d2.4853959!3d42.1665496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12bacb007aaaaaab%3A0xae09e7e670334446!2sRestaurant%20Font%20Moixina!5e0!3m2!1sca!2ses!4v1765476000000!5m2!1sca!2ses"></iframe>
       </div>
       <div class="actions map-actions reveal">
         <a class="btn" id="dirBtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sant+Miquel+de+Sacot+Santa+Pau" target="_blank" rel="noopener">
@@ -980,21 +987,50 @@
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
 
-    /* ---------- Mapa: es carrega en arribar-hi ---------- */
+    /* ---------- Mapa: els dos es carreguen per endavant, en un moment de calma ---------- */
     const maps = [
-      { src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11826!2d2.5321146!3d42.1392513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12bac922bf39e969%3A0xb544f68f71a6259a!2sSant%20Miquel%20Sacot!5e0!3m2!1sca!2ses!4v1765476000000!5m2!1sca!2ses",
-        dir: "https://www.google.com/maps/dir/?api=1&destination=Sant+Miquel+de+Sacot+Santa+Pau", label: "Indicacions fins a l'església" },
-      { src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5913!2d2.4853959!3d42.1665496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12bacb007aaaaaab%3A0xae09e7e670334446!2sRestaurant%20Font%20Moixina!5e0!3m2!1sca!2ses!4v1765476000000!5m2!1sca!2ses",
-        dir: "https://www.google.com/maps/dir/?api=1&destination=Restaurant+La+Moixina+Olot", label: "Indicacions fins al restaurant" }
+      { dir: "https://www.google.com/maps/dir/?api=1&destination=Sant+Miquel+de+Sacot+Santa+Pau", label: "Indicacions fins a l'església" },
+      { dir: "https://www.google.com/maps/dir/?api=1&destination=Restaurant+La+Moixina+Olot", label: "Indicacions fins al restaurant" }
     ];
-    const frame = $("#mapFrame"), places = $$("[data-tab]");
+    const frames = $$(".map-frame iframe"), places = $$("[data-tab]");
+    const loadMap = (f) => { if (!f.getAttribute("src")) f.src = f.dataset.src; };
+    frames.forEach((f) => {
+      f.addEventListener("load", () => { if (f.getAttribute("src")) f.classList.add("ready"); });
+    });
+    // Espera que la pàgina estigui quieta (ningú no fa scroll ni hi ha cap transició) per no entrebancar les animacions
+    let lastMove = performance.now();
+    ["scroll", "wheel", "touchstart", "touchmove", "keydown"].forEach((ev) =>
+      addEventListener(ev, () => { lastMove = performance.now(); }, { passive: true }));
+    const whenStill = (fn) => {
+      const check = () => (performance.now() - lastMove > 1000 ? fn() : setTimeout(check, 400));
+      check();
+    };
+    let mapsStarted = false;
+    const startMaps = () => {
+      if (mapsStarted) return;
+      mapsStarted = true;
+      loadMap(frames[0]);
+      const second = () => whenStill(() => loadMap(frames[1]));
+      frames[0].addEventListener("load", () => setTimeout(second, 300), { once: true });
+      setTimeout(() => loadMap(frames[1]), 15000);
+    };
+    const kickOff = () => setTimeout(() => whenStill(startMaps), 800);
+    if (document.readyState === "complete") kickOff(); else addEventListener("load", kickOff, { once: true });
+    // Si algú hi arriba molt de pressa, es carrega igualment
     new IntersectionObserver((entries, obs) => {
-      if (entries[0].isIntersecting && !frame.getAttribute("src")) { frame.src = frame.dataset.src; obs.disconnect(); }
-    }, { rootMargin: "400px" }).observe(frame);
+      if (entries[0].isIntersecting) { startMaps(); obs.disconnect(); }
+    }, { rootMargin: "900px" }).observe($(".map-frame"));
     places.forEach((b) => b.addEventListener("click", () => {
-      const m = maps[b.dataset.tab];
+      const i = +b.dataset.tab, m = maps[i];
       places.forEach((x) => x.setAttribute("aria-selected", x === b));
-      frame.src = m.src; $("#dirBtn").href = m.dir; $("#dirLabel").textContent = m.label;
+      frames.forEach((f, j) => {
+        const on = j === i;
+        f.classList.toggle("on", on);
+        f.tabIndex = on ? 0 : -1;
+        f.setAttribute("aria-hidden", String(!on));
+        if (on) loadMap(f);
+      });
+      $("#dirBtn").href = m.dir; $("#dirLabel").textContent = m.label;
     }));
 
     /* ---------- Allotjament ---------- */
