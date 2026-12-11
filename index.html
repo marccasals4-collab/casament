@@ -130,22 +130,13 @@
     .fg.r { right: -1.2rem; transform: scaleX(-1); }
     #petals { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
     .hint {
-      position: absolute; z-index: 6; left: 50%; bottom: 4.4rem; transform: translateX(-50%);
+      position: absolute; z-index: 6; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
       font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
       padding: 0.35rem 0.9rem 0.25rem; border-radius: 999px; background: rgba(253, 252, 248, 0.82);
     }
     .hint svg { width: 16px; height: 16px; animation: bob 2.2s ease-in-out infinite; }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-    /* Drecera per a qui només vol la informació pràctica */
-    .skip {
-      position: absolute; z-index: 7; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
-      padding: 0.55rem 1.1rem; border: 1px solid var(--line); border-radius: 999px;
-      background: rgba(253, 252, 248, 0.92); color: var(--sage-dark); text-decoration: none; white-space: nowrap;
-      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
-      transition: border-color 0.25s, background 0.25s;
-    }
-    .skip:hover { border-color: var(--sage); background: var(--paper-2); }
 
     /* El rodet: església → pont → La Moixina */
     .reel { position: absolute; inset: 0; z-index: 2; opacity: 0; will-change: opacity, transform; pointer-events: none; }
@@ -213,7 +204,7 @@
     html:not(.js) .world { position: relative; width: 100%; height: auto; }
     html:not(.js) .world img { width: 100%; height: auto; }
     html:not(.js) .intro, html:not(.js) .beat { position: relative; opacity: 1; inset: auto; margin: 1rem auto; }
-    html:not(.js) .reel, html:not(.js) .journey, html:not(.js) .outro, html:not(.js) .route-note, html:not(.js) .hint, html:not(.js) .fg, html:not(.js) .skip { display: none; }
+    html:not(.js) .reel, html:not(.js) .journey, html:not(.js) .outro, html:not(.js) .route-note, html:not(.js) .hint, html:not(.js) .fg { display: none; }
 
     /* ============ Seccions ============ */
     section.block { position: relative; padding: clamp(4.5rem, 9vw, 7rem) 1.25rem; }
@@ -374,7 +365,6 @@
         Feu scroll
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
       </div>
-      <a class="skip" id="skip" href="#arribar">Anar directament a la informació</a>
 
       <article class="beat right" id="beatA" aria-hidden="true">
         <p class="eyebrow">La cerimònia</p>
@@ -659,7 +649,7 @@
       uploadsEnd: new Date("2027-06-28T00:00:00+02:00").getTime(),
       close: new Date("2027-07-05T00:00:00+02:00").getTime()
     };
-    const albumText = $("#albumText"), albumBtn = $("#albumBtn"), skipLink = $("#skip");
+    const albumText = $("#albumText"), albumBtn = $("#albumBtn");
     let albumPhase = "";
     const renderAlbum = () => {
       const now = Date.now();
@@ -676,8 +666,6 @@
       albumText.textContent = texts[phase] + (active && !ALBUM_URL ? " L'enllaç apareixerà aquí ben aviat." : "");
       albumBtn.hidden = !(active && ALBUM_URL);
       if (ALBUM_URL) albumBtn.href = ALBUM_URL;
-      // Mentre l'àlbum és obert, la drecera de la portada porta a les fotos
-      if (active) { skipLink.textContent = "Anar a l'àlbum de fotos"; skipLink.setAttribute("href", "#fotos"); }
     };
     renderAlbum(); setInterval(renderAlbum, 60000);
 
@@ -705,7 +693,7 @@
     };
     const W = 2172, H = 724;               // panorama
     const IA = 1100 / 825;                 // proporció de les tres il·lustracions del rodet
-    const stage = $("#inici"), world = $("#world"), intro = $("#intro"), outro = $("#outro"), hint = $("#hint"), skip = $("#skip");
+    const stage = $("#inici"), world = $("#world"), intro = $("#intro"), outro = $("#outro"), hint = $("#hint");
     const fgL = $("#fgL"), fgR = $("#fgR"), petalsCanvas = $("#petals");
     const reel = $("#reel"), items = $$(".reel__item"), routeNote = $("#routeNote");
     const beatA = $("#beatA"), beatB = $("#beatB");
@@ -804,8 +792,6 @@
       intro.style.visibility = tOut >= 0.999 ? "hidden" : "";
       const hv = 1 - range(p, ...BEATS.hint);
       hint.style.opacity = hv.toFixed(3);
-      skip.style.opacity = (1 - range(p, 0, 0.03)).toFixed(3);
-      skip.style.visibility = p > 0.03 ? "hidden" : "";
 
       // 3. Les flors del davant s'aparten cap avall i cap als costats
       const f = easeOut(range(p, ...BEATS.flowers));
