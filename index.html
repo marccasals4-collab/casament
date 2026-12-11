@@ -5,28 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cristina &amp; Marc · 19 de juny de 2027</title>
   <meta name="description" content="Cristina i Marc es casen el dissabte 19 de juny de 2027 a Sant Miquel Sacot (Santa Pau). Tota la informació del dia.">
+  <!-- Vista prèvia en compartir l'enllaç (WhatsApp, Telegram, correu...): adreces completes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="Cristina &amp; Marc">
+  <meta property="og:url" content="https://marccasals4-collab.github.io/casament/">
   <meta property="og:title" content="Cristina &amp; Marc · 19 de juny de 2027">
-  <meta property="og:description" content="Ens casem! Tota la informació del dia.">
-  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:description" content="Ens casem! Sant Miquel Sacot (Santa Pau) i La Moixina (Olot). Aquí teniu tota la informació del dia.">
+  <meta property="og:image" content="https://marccasals4-collab.github.io/casament/assets/img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cristina &amp; Marc, 19 de juny de 2027: il·lustració de l'església de Sant Miquel Sacot entre prats">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Que no surti als cercadors: només hi entra qui té l'enllaç -->
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f8f7f2">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jost-latin-300-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="preload" as="image" href="assets/img/panorama.webp" media="(min-width: 768px)">
   <link rel="preload" as="image" href="assets/img/panorama-m.webp" media="(max-width: 767px)">
   <style>
+    /* ============ Tipografies (servides des de la mateixa web) ============ */
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 300; font-display: swap; src: url("assets/fonts/jost-latin-300-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/jost-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/jost-latin-500-normal.woff2") format("woff2"); }
+
     /* ============ Paleta i tipus (tot en un sol bloc) ============ */
     :root {
       --paper: #f8f7f2;
       --paper-2: #fdfcf8;
       --ink: #2f3a31;
-      --muted: #6f786e;
+      --muted: #626b61;
       --sage: #7f9a72;          /* l'únic accent */
       --sage-dark: #56704b;
       --sage-light: #edf1e7;
@@ -100,7 +121,8 @@
     .countdown { display: flex; justify-content: center; gap: clamp(0.4rem, 1.6vw, 0.8rem); margin-top: 0.7rem; }
     .cd-box { width: clamp(58px, 13.5vw, 74px); padding: 0.5rem 0 0.35rem; background: rgba(253, 252, 248, 0.88); border: 1px solid var(--line); border-radius: 14px; }
     .cd-num { display: block; font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; font-weight: 500; font-variant-numeric: tabular-nums; }
-    .cd-box small { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .cd-msg { font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 1.9rem); font-style: italic; color: var(--sage-dark); padding: 0.4rem 0; }
+    .cd-box small { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
     /* Les flors del davant (la capa més propera), que s'aparten */
     .fg { position: absolute; z-index: 4; bottom: -1.5rem; width: clamp(130px, 19vw, 290px); pointer-events: none; will-change: transform, opacity; }
@@ -108,12 +130,22 @@
     .fg.r { right: -1.2rem; transform: scaleX(-1); }
     #petals { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
     .hint {
-      position: absolute; z-index: 6; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
-      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+      position: absolute; z-index: 6; left: 50%; bottom: 4.4rem; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+      font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+      padding: 0.35rem 0.9rem 0.25rem; border-radius: 999px; background: rgba(253, 252, 248, 0.82);
     }
     .hint svg { width: 16px; height: 16px; animation: bob 2.2s ease-in-out infinite; }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    /* Drecera per a qui només vol la informació pràctica */
+    .skip {
+      position: absolute; z-index: 7; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+      padding: 0.55rem 1.1rem; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(253, 252, 248, 0.92); color: var(--sage-dark); text-decoration: none; white-space: nowrap;
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .skip:hover { border-color: var(--sage); background: var(--paper-2); }
 
     /* El rodet: església → pont → La Moixina */
     .reel { position: absolute; inset: 0; z-index: 2; opacity: 0; will-change: opacity, transform; pointer-events: none; }
@@ -128,7 +160,7 @@
     }
     .beat.right { right: clamp(1.5rem, 6vw, 6rem); }
     .beat.left { left: clamp(1.5rem, 6vw, 6rem); }
-    .beat .eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); }
+    .beat .eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); }
     .beat .time { font-family: var(--serif); font-size: 2.5rem; line-height: 1.05; margin: 0.5rem 0 0.25rem; font-variant-numeric: tabular-nums; }
     .beat h2 { font-family: var(--serif); font-weight: 500; font-size: 1.75rem; line-height: 1.12; }
     .beat p { color: var(--muted); margin-top: 0.35rem; }
@@ -140,7 +172,7 @@
       background: rgba(253, 252, 248, 0.94); border: 1px solid var(--line); border-radius: 999px;
       padding: 0.5rem 1.4rem 0.55rem; white-space: nowrap; will-change: opacity;
     }
-    .route-note span { display: block; font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); }
+    .route-note span { display: block; font-family: var(--sans); font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-dark); }
 
     /* El camí que es dibuixa a la part de baix */
     .journey { position: absolute; z-index: 7; left: 50%; bottom: 0.9rem; width: min(760px, 92vw); height: 74px; transform: translateX(-50%); opacity: 0; pointer-events: none; }
@@ -149,7 +181,7 @@
     .j-leg { fill: none; stroke: var(--sage-dark); stroke-width: 2; stroke-linecap: round; }
     .j-stop { position: absolute; top: 34px; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--paper-2); border: 1.5px solid var(--sage); transition: background 0.3s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .j-stop.on { background: var(--sage-dark); border-color: var(--sage-dark); transform: scale(1.15); }
-    .j-label { position: absolute; top: 46px; transform: translateX(-50%); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; transition: color 0.3s; }
+    .j-label { position: absolute; top: 46px; transform: translateX(-50%); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; transition: color 0.3s; }
     .j-label.on { color: var(--ink); }
     .j-rider { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: rgba(127, 154, 114, 0.25); }
     .j-rider { transition: box-shadow 0.5s, transform 0.08s linear; }
@@ -168,7 +200,7 @@
       .beat h2 { font-size: 1.45rem; }
       .route-note { bottom: auto; top: 58svh; }
       .fg { width: 120px; bottom: -0.8rem; }
-      .j-label { font-size: 0.54rem; letter-spacing: 0.06em; }
+      .j-label { font-size: 0.58rem; letter-spacing: 0.05em; }
     }
 
     /* Marques dels moments del recorregut: en pantalles tàctils, cada gest avança un moment */
@@ -181,7 +213,7 @@
     html:not(.js) .world { position: relative; width: 100%; height: auto; }
     html:not(.js) .world img { width: 100%; height: auto; }
     html:not(.js) .intro, html:not(.js) .beat { position: relative; opacity: 1; inset: auto; margin: 1rem auto; }
-    html:not(.js) .reel, html:not(.js) .journey, html:not(.js) .outro, html:not(.js) .route-note, html:not(.js) .hint, html:not(.js) .fg { display: none; }
+    html:not(.js) .reel, html:not(.js) .journey, html:not(.js) .outro, html:not(.js) .route-note, html:not(.js) .hint, html:not(.js) .fg, html:not(.js) .skip { display: none; }
 
     /* ============ Seccions ============ */
     section.block { position: relative; padding: clamp(4.5rem, 9vw, 7rem) 1.25rem; }
@@ -212,7 +244,7 @@
     .place:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .place[aria-selected="true"] { border-color: var(--sage); box-shadow: 0 0 0 1px var(--sage) inset; }
     .place img { width: 120px; height: 90px; object-fit: cover; border-radius: 18px; }
-    .place .eyebrow { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-dark); }
+    .place .eyebrow { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-dark); }
     .place strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.15; }
     .place small { color: var(--muted); font-size: 0.85rem; }
     @media (max-width: 700px) { .places { grid-template-columns: 1fr; } }
@@ -250,7 +282,7 @@
     .stay:hover { border-color: var(--sage); transform: translateY(-4px); box-shadow: var(--shadow); }
     .stay h3 { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2; }
     .stay p { color: var(--muted); font-size: 0.93rem; margin: 0.4rem 0 1rem; }
-    .stay .go { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage-dark); display: inline-flex; align-items: center; gap: 0.4rem; }
+    .stay .go { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage-dark); display: inline-flex; align-items: center; gap: 0.4rem; }
     .stay .go svg { width: 14px; height: 14px; transition: transform 0.25s; }
     .stay:hover .go svg { transform: translateX(4px); }
     .tip { text-align: center; color: var(--muted); font-size: 0.92rem; margin-top: 1.8rem; font-style: italic; }
@@ -338,6 +370,7 @@
         Feu scroll
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
       </div>
+      <a class="skip" id="skip" href="#arribar">Anar directament a la informació</a>
 
       <article class="beat right" id="beatA" aria-hidden="true">
         <p class="eyebrow">La cerimònia</p>
@@ -526,7 +559,7 @@
     <p class="date">19 · 06 · 2027</p>
   </footer>
 
-  <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
   <script>
   (() => {
     const $ = (s, c = document) => c.querySelector(s);
@@ -549,8 +582,12 @@
     const scrollToTarget = (el) => {
       if (!el) return;
       stepAnim = null;
-      if (lenis) lenis.scrollTo(el, { duration: 1.6, offset: el.id === "inici" ? 0 : -60 });
-      else el.scrollIntoView();
+      const offset = el.id === "inici" ? 0 : -60;
+      // Si el salt travessa el recorregut del dia, hi anem directament
+      const edge = document.getElementById("arribar").offsetTop - 2;
+      const crosses = (window.scrollY < edge) !== (el.offsetTop < edge);
+      if (lenis) lenis.scrollTo(el, crosses ? { immediate: true, offset } : { duration: 1.6, offset });
+      else window.scrollTo(0, el.offsetTop + offset);
     };
     let stepAnim = null;
 
@@ -575,13 +612,27 @@
     }), { rootMargin: "-45% 0px -50% 0px" });
     ["arribar", "practica", "allotjament", "fotos"].forEach((id) => spy.observe(document.getElementById(id)));
 
-    /* ---------- Compte enrere (2/4 de 12 h, hora d'estiu) ---------- */
+    /* ---------- Compte enrere (2/4 de 12 h, hora d'estiu) ----------
+       Abans: compte enrere · el 19 de juny des de 2/4 de 12: «Avui és el gran dia!»
+       A partir del 20 de juny: «Gràcies per acompanyar-nos!» */
     const target = new Date("2027-06-19T11:30:00+02:00").getTime();
+    const nextDay = new Date("2027-06-20T00:00:00+02:00").getTime();
     const cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
     const pad = (v) => String(v).padStart(2, "0");
+    const message = (text) => { $(".countdown").innerHTML = `<p class="cd-msg">${text}</p>`; };
+    let after = false;
     const tick = () => {
-      const diff = target - Date.now();
-      if (diff <= 0) { $(".countdown").innerHTML = '<p style="font-family:var(--serif);font-size:1.7rem">Avui és el gran dia!</p>'; return clearInterval(timer); }
+      const now = Date.now(), diff = target - now;
+      if (now >= nextDay) {
+        if (!after) {
+          after = true;
+          message("Gràcies per acompanyar-nos!");
+          $(".kicker").textContent = "Ens hem casat";
+          $("#outro p").innerHTML = "Gràcies per <em>ser-hi</em>";
+        }
+        return clearInterval(timer);
+      }
+      if (diff <= 0) { message("Avui és el gran dia!"); return; }
       cd.d.textContent = Math.floor(diff / 864e5);
       cd.h.textContent = pad(Math.floor(diff % 864e5 / 36e5));
       cd.m.textContent = pad(Math.floor(diff % 36e5 / 6e4));
@@ -613,7 +664,7 @@
     };
     const W = 2172, H = 724;               // panorama
     const IA = 1100 / 825;                 // proporció de les tres il·lustracions del rodet
-    const stage = $("#inici"), world = $("#world"), intro = $("#intro"), outro = $("#outro"), hint = $("#hint");
+    const stage = $("#inici"), world = $("#world"), intro = $("#intro"), outro = $("#outro"), hint = $("#hint"), skip = $("#skip");
     const fgL = $("#fgL"), fgR = $("#fgR"), petalsCanvas = $("#petals");
     const reel = $("#reel"), items = $$(".reel__item"), routeNote = $("#routeNote");
     const beatA = $("#beatA"), beatB = $("#beatB");
@@ -710,7 +761,10 @@
       intro.style.transform = `translate3d(0, ${-tOut * 8}vh, 0)`;
       intro.style.filter = tOut > 0.01 && tOut < 0.99 ? `blur(${tOut * 8}px)` : "";
       intro.style.visibility = tOut >= 0.999 ? "hidden" : "";
-      hint.style.opacity = (1 - range(p, ...BEATS.hint)).toFixed(3);
+      const hv = 1 - range(p, ...BEATS.hint);
+      hint.style.opacity = hv.toFixed(3);
+      skip.style.opacity = (1 - range(p, 0, 0.03)).toFixed(3);
+      skip.style.visibility = p > 0.03 ? "hidden" : "";
 
       // 3. Les flors del davant s'aparten cap avall i cap als costats
       const f = easeOut(range(p, ...BEATS.flowers));
