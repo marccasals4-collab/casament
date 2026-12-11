@@ -77,7 +77,7 @@
     }
 
     /* ============ L'escenari: el recorregut del dia ============ */
-    .stage { position: relative; height: 720svh; }
+    .stage { position: relative; height: 900svh; }
     .stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
     /* El panorama: la càmera s'hi mou per sobre (coordenades 2172 × 724) */
@@ -135,7 +135,7 @@
     .beat .actions { margin-top: 1.2rem; }
 
     .route-note {
-      position: absolute; z-index: 6; left: 50%; bottom: 6.4rem; transform: translateX(-50%);
+      position: absolute; z-index: 6; left: 50%; bottom: 6.4rem; transform: translate3d(-50%, 16px, 0);
       opacity: 0; text-align: center; font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.5rem);
       background: rgba(253, 252, 248, 0.94); border: 1px solid var(--line); border-radius: 999px;
       padding: 0.5rem 1.4rem 0.55rem; white-space: nowrap; will-change: opacity;
@@ -152,6 +152,8 @@
     .j-label { position: absolute; top: 46px; transform: translateX(-50%); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; transition: color 0.3s; }
     .j-label.on { color: var(--ink); }
     .j-rider { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: rgba(127, 154, 114, 0.25); }
+    .j-rider { transition: box-shadow 0.5s, transform 0.08s linear; }
+    .j-rider.moving { box-shadow: 0 0 0 6px rgba(127, 154, 114, 0.18), 0 0 14px 4px rgba(127, 154, 114, 0.35); }
     .j-rider::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--sage-dark); box-shadow: 0 0 0 2px var(--paper-2); }
 
     .outro { position: absolute; left: 0; right: 0; z-index: 3; text-align: center; top: clamp(6rem, 17svh, 9.5rem); opacity: 0; will-change: opacity, transform; }
@@ -294,11 +296,11 @@
   <!-- ===== L'ESCENARI: fer scroll recorre el dia ===== -->
   <section class="stage" id="inici" aria-label="El recorregut del dia del casament">
     <span class="snap" style="top: 0"></span>
-    <span class="snap" style="top: calc(0.2 * 620svh)"></span>
-    <span class="snap" style="top: calc(0.36 * 620svh)"></span>
-    <span class="snap" style="top: calc(0.605 * 620svh)"></span>
-    <span class="snap" style="top: calc(0.815 * 620svh)"></span>
-    <span class="snap" style="top: calc(0.99 * 620svh)"></span>
+    <span class="snap" style="top: calc(0.17 * 800svh)"></span>
+    <span class="snap" style="top: calc(0.33 * 800svh)"></span>
+    <span class="snap" style="top: calc(0.58 * 800svh)"></span>
+    <span class="snap" style="top: calc(0.82 * 800svh)"></span>
+    <span class="snap" style="top: calc(0.99 * 800svh)"></span>
     <div class="stage__pin">
 
       <div class="world" id="world">
@@ -541,7 +543,7 @@
     /* ---------- Un sol bucle per a tota la pàgina ---------- */
     const subs = new Set();
     let lenis = null;
-    if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+    if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.85 });
     const loop = (time) => { lenis && lenis.raf(time); subs.forEach((fn) => fn(time)); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     const scrollToTarget = (el) => {
@@ -589,22 +591,25 @@
 
     /* =========================================================
        L'escenari. Cada moment és una finestra de progrés (0–1):
-       0.00–0.06  benvinguda: noms, data i compte enrere
-       0.03–0.16  el títol s'esvaeix; les flors s'aparten
-       0.06–0.24  la càmera s'acosta a l'església del panorama
-       0.215–0.275  el panorama es fon amb l'església en detall
-       0.27–0.45  targeta de la cerimònia
-       0.44–0.56  el camí avança fins al pont
-       0.56–0.65  el pont: «De Sant Miquel Sacot a La Moixina»
-       0.64–0.74  el camí avança fins a La Moixina
-       0.73–0.89  targeta de la celebració
+       Moments on s'atura el mòbil: 0 · 0.17 · 0.33 · 0.58 · 0.82 · 0.99
+       0.00–0.04  benvinguda: noms, data i compte enrere
+       0.02–0.13  el títol s'esvaeix; les flors s'aparten
+       0.03–0.17  la càmera s'acosta a l'església del panorama
+       0.18–0.27  el panorama es fon amb l'església en detall
+       0.26–0.40  targeta de la cerimònia
+       0.38–0.56  el camí avança, sense presses, fins al pont
+       0.545–0.625 el pont: «De camí al restaurant»
+       0.60–0.79  el camí avança fins a La Moixina
+       0.775–0.89 targeta de la celebració
        0.88–1.00  tornem al panorama: «Us hi esperem»
        ========================================================= */
     const BEATS = {
-      hint: [0, 0.03], titleOut: [0.03, 0.14], flowers: [0.02, 0.18], diveIn: [0.06, 0.24],
-      toReel: [0.215, 0.275], cardA: [0.27, 0.31, 0.41, 0.45],
-      leg1: [0.44, 0.56], note: [0.56, 0.59, 0.62, 0.65], leg2: [0.64, 0.74],
-      cardB: [0.73, 0.77, 0.86, 0.89], back: [0.88, 0.95], outro: [0.92, 0.99]
+      hint: [0, 0.02], titleOut: [0.02, 0.1], flowers: [0.01, 0.13], diveIn: [0.03, 0.17],
+      toReel: [0.18, 0.27], cardA: [0.26, 0.31, 0.36, 0.4],
+      leg1: [0.38, 0.56], note: [0.545, 0.57, 0.6, 0.625], leg2: [0.6, 0.79],
+      cardB: [0.775, 0.805, 0.85, 0.89], back: [0.88, 0.95], outro: [0.92, 0.985],
+      // mentre som en cada lloc, la il·lustració s'apropa molt lentament
+      hold: [[0.27, 0.4], [0.545, 0.625], [0.78, 0.89]]
     };
     const W = 2172, H = 724;               // panorama
     const IA = 1100 / 825;                 // proporció de les tres il·lustracions del rodet
@@ -659,22 +664,25 @@
       items.forEach((it) => { it.style.width = w + "px"; it.style.height = h + "px"; });
     };
     layoutReel();
-    const drawReel = (u) => {
+    const drawReel = (u, p) => {
       const i0 = Math.min(1, Math.floor(u)), f = u - i0;
       const fx = lerp(R.focus[i0], R.focus[i0 + 1], f);
+      const arc = Math.sin(Math.PI * f) * R.h * 0.035;          // el trajecte fa una corba suau
       items.forEach((it, i) => {
-        const d = Math.abs(i - u), near = 1 - Math.min(1, d);
-        const x = fx + (i - u) * (R.w + R.gap) - R.w / 2;
-        it.style.transform = `translate3d(${x.toFixed(1)}px, ${(R.cy - R.h / 2).toFixed(1)}px, 0) scale(${lerp(0.8, 1, near).toFixed(4)})`;
-        it.style.opacity = lerp(0.18, 1, near).toFixed(3);
+        const d = i - u, near = 1 - Math.min(1, Math.abs(d)), n = smooth(near);
+        const x = fx + d * (R.w + R.gap) - R.w / 2;
+        const y = R.cy - R.h / 2 + (1 - n) * R.h * 0.06 - arc;   // les llunyanes, una mica més avall
+        const kb = 1 + 0.04 * smooth(range(p, ...BEATS.hold[i])) * n;   // apropament lent mentre hi som
+        it.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(lerp(0.8, 1, n) * kb).toFixed(4)})`;
+        it.style.opacity = lerp(0.1, 1, n).toFixed(3);
       });
     };
 
-    const showCard = (el, p, [a, b, c, d]) => {
-      const t = easeOut(range(p, a, b)) * (1 - smooth(range(p, c, d)));
-      const y = (1 - t) * 24;
+    const showCard = (el, p, [a, b, c, d], side) => {
+      const tin = easeOut(range(p, a, b)), tout = smooth(range(p, c, d)), t = tin * (1 - tout);
       el.style.opacity = t.toFixed(3);
-      el.style.transform = isPortrait() ? `translate3d(0, ${y}px, 0)` : `translate3d(0, calc(-50% + ${y}px), 0)`;
+      if (isPortrait()) el.style.transform = `translate3d(0, ${((1 - tin) * 34 - tout * 18).toFixed(1)}px, 0)`;
+      else el.style.transform = `translate3d(${(side * ((1 - tin) * 48 - tout * 28)).toFixed(1)}px, -50%, 0)`;
       const on = t > 0.6;
       el.style.pointerEvents = on ? "auto" : "none";
       if (el._on !== on) { el._on = on; el.setAttribute("aria-hidden", !on); el.querySelectorAll("a").forEach((a) => a.tabIndex = on ? 0 : -1); }
@@ -708,24 +716,26 @@
       const f = easeOut(range(p, ...BEATS.flowers));
       fgL.style.transform = `translate3d(${-f * 30}vw, ${f * 22}vh, 0) rotate(${-f * 12}deg) scale(${1 + f * 0.5})`;
       fgR.style.transform = `translate3d(${f * 30}vw, ${f * 22}vh, 0) rotate(${f * 12}deg) scale(${-(1 + f * 0.5)}, ${1 + f * 0.5})`;
-      fgL.style.opacity = fgR.style.opacity = (1 - range(p, 0.1, 0.18)).toFixed(3);
-      petalsOn = p < 0.18;
-      petalsCanvas.style.opacity = (1 - range(p, 0.06, 0.18)).toFixed(3);
+      fgL.style.opacity = fgR.style.opacity = (1 - range(p, 0.07, 0.13)).toFixed(3);
+      petalsOn = p < 0.13;
+      petalsCanvas.style.opacity = (1 - range(p, 0.04, 0.13)).toFixed(3);
 
       // 4. El rodet: església → pont → La Moixina
       const reelOut = smooth(range(p, ...BEATS.back));
       reel.style.opacity = (toReel * (1 - reelOut)).toFixed(3);
       reel.style.transform = `scale(${(lerp(1.08, 1, toReel) * lerp(1, 0.94, reelOut)).toFixed(4)})`;
       const k1 = smooth(range(p, ...BEATS.leg1)), k2 = smooth(range(p, ...BEATS.leg2));
-      drawReel(k1 + k2);
+      drawReel(k1 + k2, p);
 
       // 5. El camí de baix es dibuixa al mateix ritme que el rodet
-      journey.style.opacity = (range(p, 0.24, 0.3) * (1 - range(p, 0.88, 0.92))).toFixed(3);
+      journey.style.opacity = (range(p, 0.2, 0.27) * (1 - range(p, 0.88, 0.92))).toFixed(3);
       legs[0].style.strokeDashoffset = (legLen[0] * (1 - k1)).toFixed(2);
       legs[1].style.strokeDashoffset = (legLen[1] * (1 - k2)).toFixed(2);
       const leg = k2 > 0 ? 1 : 0, kk = leg ? k2 : k1;
       const pt = legs[leg].getPointAtLength(legLen[leg] * kk);
       rider.style.transform = `translate3d(${(pt.x / 1000 * journey.clientWidth).toFixed(1)}px, ${pt.y.toFixed(1)}px, 0)`;
+      const moving = (k1 > 0.01 && k1 < 0.99) || (k2 > 0.01 && k2 < 0.99);
+      if (moving !== rider._m) { rider._m = moving; rider.classList.toggle("moving", moving); }
       const s = k2 > 0.98 ? 2 : k1 > 0.98 ? 1 : 0;
       if (s !== activeStop) {
         activeStop = s;
@@ -734,9 +744,11 @@
       }
 
       // 6. Targetes i rètol
-      showCard(beatA, p, BEATS.cardA);
-      showCard(beatB, p, BEATS.cardB);
-      routeNote.style.opacity = fade(p, BEATS.note).toFixed(3);
+      showCard(beatA, p, BEATS.cardA, 1);
+      showCard(beatB, p, BEATS.cardB, -1);
+      const nt = fade(p, BEATS.note);
+      routeNote.style.opacity = nt.toFixed(3);
+      routeNote.style.transform = `translate3d(-50%, ${((1 - nt) * 16).toFixed(1)}px, 0)`;
 
       // 7. Comiat
       const o = easeOut(range(p, ...BEATS.outro));
@@ -757,12 +769,16 @@
       measure(); addEventListener("resize", measure); addEventListener("load", measure);
       const last = () => stops[stops.length - 1];
       const nearest = (y) => stops.reduce((b, v, i) => (Math.abs(v - y) < Math.abs(stops[b] - y) ? i : b), 0);
-      const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+      const inOut = (t) => -(Math.cos(Math.PI * t) - 1) / 2;        // acceleració i frenada suaus
+      // durada (ms) de cada tram: benvinguda→església, →cerimònia, →pont, →La Moixina, →comiat, →Com arribar-hi
+      const DUR = [1400, 1600, 2200, 2200, 1700, 1000];
       const goTo = (i) => {
         i = clamp(i, 0, stops.length - 1);
         const from = window.scrollY, to = stops[i];
         if (reduced) { window.scrollTo(0, to); stepAnim = null; return; }
-        stepAnim = { from, to, i, t0: performance.now(), dur: clamp(Math.abs(to - from) * 0.75, 500, 1100) };
+        const fromI = stepAnim ? stepAnim.i : nearest(from);
+        const dur = i === fromI ? 600 : DUR[clamp(Math.min(i, fromI), 0, DUR.length - 1)];
+        stepAnim = { from, to, i, t0: performance.now(), dur };
       };
       subs.add((now) => {
         if (!stepAnim) return;
