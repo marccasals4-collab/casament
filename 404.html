@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pàgina no trobada · Cristina &amp; Marc</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 300; font-display: swap; src: url("/assets/fonts/jost-latin-300-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/jost-latin-400-normal.woff2") format("woff2"); }
+
+    :root {
+      --paper: #f8f7f2; --ink: #2f3a31; --muted: #626b61; --sage: #7f9a72; --sage-dark: #56704b;
+      --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--paper); }
+    body {
+      display: grid; place-items: center; min-height: 100svh; padding: 2rem 1.25rem;
+      color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.6; text-align: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    main { max-width: 34rem; animation: in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes in { from { opacity: 0; transform: translateY(18px); } }
+    .mono { width: 150px; }
+    .kicker { margin-top: 1.4rem; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage-dark); }
+    h1 { margin-top: 0.5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 7vw, 2.9rem); line-height: 1.15; }
+    h1 em { font-weight: 400; color: var(--sage-dark); }
+    .branch { width: min(220px, 56vw); margin-top: 0.9rem; }
+    p.text { margin-top: 1rem; font-size: 1.05rem; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.8rem; padding: 0.9rem 1.7rem;
+      border: 1px solid var(--sage-dark); border-radius: 999px; background: var(--sage-dark); color: #fff;
+      text-decoration: none; font-size: 0.82rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn:hover { background: var(--ink); border-color: var(--ink); }
+    .btn:active { transform: scale(0.96); }
+    .btn svg { width: 17px; height: 17px; }
+    :focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="mono" src="/assets/img/monograma.webp" alt="Monograma C &amp; M" width="600" height="556">
+    <p class="kicker">Vaja!</p>
+    <h1>Aquesta pàgina <em>no existeix</em></h1>
+    <img class="branch" src="/assets/img/branca.webp" alt="" width="1000" height="211">
+    <p class="text">Potser l'enllaç s'ha escrit malament. Tota la informació del casament és a la pàgina principal.</p>
+    <a class="btn" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg>
+      Torna a l'inici
+    </a>
+  </main>
+</body>
+</html>
