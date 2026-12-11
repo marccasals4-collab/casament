@@ -297,6 +297,10 @@
     .polaroid:nth-child(2) { transform: translateY(-10px) rotate(2deg); }
     .polaroid:nth-child(3) { transform: rotate(8deg); }
     .polaroids:hover .polaroid { transform: rotate(0) translateY(-6px); }
+    .album { display: flex; flex-direction: column; align-items: center; gap: 1.3rem; }
+    .btn.solid { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; padding: 0.85rem 1.6rem; font-size: 0.78rem; }
+    .btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+    .btn.solid svg { width: 18px; height: 18px; }
     .note { max-width: 520px; margin: 0 auto; padding: 1.3rem 1.6rem; border: 1px dashed var(--sage); border-radius: 22px; color: var(--muted); background: var(--paper-2); }
 
     footer { text-align: center; padding: 4rem 1.25rem 3rem; }
@@ -550,7 +554,13 @@
         <div class="polaroid"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div></div>
         <div class="polaroid"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div></div>
       </div>
-      <div class="note reveal">L'enllaç a l'àlbum compartit estarà disponible aquí el dia del casament.</div>
+      <div class="album reveal">
+        <p class="note" id="albumText">El dia del casament, aquí mateix trobareu l'enllaç a l'àlbum per penjar-hi les vostres fotos i els vostres vídeos.</p>
+        <a class="btn solid album-btn" id="albumBtn" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          Obrir l'àlbum de fotos
+        </a>
+      </div>
     </div>
   </section>
 
@@ -639,6 +649,37 @@
       cd.s.textContent = pad(Math.floor(diff % 6e4 / 1e3));
     };
     const timer = setInterval(tick, 1000); tick();
+
+    /* ---------- Àlbum de fotos ----------
+       L'enllaç NO es posa fins als dies abans del casament (així no és al codi abans d'hora).
+       Fases:  abans del 19/6 · del 19 al 27/6 penjar fotos · del 28/6 al 4/7 veure i descarregar · a partir del 5/7 tancat */
+    const ALBUM_URL = "";   // ← aquí l'enllaç de l'àlbum, quan el tingueu
+    const ALBUM = {
+      open: new Date("2027-06-19T00:00:00+02:00").getTime(),
+      uploadsEnd: new Date("2027-06-28T00:00:00+02:00").getTime(),
+      close: new Date("2027-07-05T00:00:00+02:00").getTime()
+    };
+    const albumText = $("#albumText"), albumBtn = $("#albumBtn"), skipLink = $("#skip");
+    let albumPhase = "";
+    const renderAlbum = () => {
+      const now = Date.now();
+      const phase = now < ALBUM.open ? "abans" : now < ALBUM.uploadsEnd ? "penjar" : now < ALBUM.close ? "veure" : "tancat";
+      if (phase === albumPhase) return;
+      albumPhase = phase;
+      const active = phase === "penjar" || phase === "veure";
+      const texts = {
+        abans: "El dia del casament, aquí mateix trobareu l'enllaç a l'àlbum per penjar-hi les vostres fotos i els vostres vídeos.",
+        penjar: "Pengeu-hi les vostres fotos i vídeos fins al diumenge 27 de juny.",
+        veure: "Ja hi són totes! Podeu veure-les i descarregar-les fins al diumenge 4 de juliol.",
+        tancat: "L'àlbum ja s'ha tancat. Si voleu alguna foto, demaneu-nos-la."
+      };
+      albumText.textContent = texts[phase] + (active && !ALBUM_URL ? " L'enllaç apareixerà aquí ben aviat." : "");
+      albumBtn.hidden = !(active && ALBUM_URL);
+      if (ALBUM_URL) albumBtn.href = ALBUM_URL;
+      // Mentre l'àlbum és obert, la drecera de la portada porta a les fotos
+      if (active) { skipLink.textContent = "Anar a l'àlbum de fotos"; skipLink.setAttribute("href", "#fotos"); }
+    };
+    renderAlbum(); setInterval(renderAlbum, 60000);
 
     /* =========================================================
        L'escenari. Cada moment és una finestra de progrés (0–1):
