@@ -369,7 +369,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
             Pengeu-hi les fotos
           </a>
-          <a class="btn" href="#arribar">
+          <a class="btn" id="todayWay" href="#arribar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             Com arribar-hi
           </a>
@@ -696,14 +696,18 @@
     renderAlbum(); setInterval(renderAlbum, 60000);
 
     /* ---------- Mode «dia del casament» ----------
-       Del 19 de juny a les 00:00 fins al 20 a les 6 del matí (el ball pot anar tard),
-       a dalt de tot surten «Pengeu-hi les fotos» (si ja hi ha l'enllaç) i «Com arribar-hi». */
+       A dalt de tot, sota el compte enrere:
+       · «Com arribar-hi»: el 19 de juny, de les 00:00 fins a les 6 del matí del 20 (el ball pot anar tard)
+       · «Pengeu-hi les fotos»: del 19 al diumenge 27 de juny, mentre l'àlbum accepta fotos (només si ja hi ha l'enllaç) */
     const DAY = { from: new Date("2027-06-19T00:00:00+02:00").getTime(), to: new Date("2027-06-20T06:00:00+02:00").getTime() };
-    const todayBox = $("#today"), todayAlbum = $("#todayAlbum");
+    const todayBox = $("#today"), todayAlbum = $("#todayAlbum"), todayWay = $("#todayWay");
     const renderToday = () => {
-      const now = Date.now(), on = now >= DAY.from && now < DAY.to;
-      todayBox.hidden = !on;
-      todayAlbum.hidden = !(on && ALBUM_URL);
+      const now = Date.now();
+      const day = now >= DAY.from && now < DAY.to;
+      const upload = !!ALBUM_URL && now >= ALBUM.open && now < ALBUM.uploadsEnd;
+      todayWay.hidden = !day;
+      todayAlbum.hidden = !upload;
+      todayBox.hidden = !(day || upload);
       if (ALBUM_URL) todayAlbum.href = ALBUM_URL;
     };
     renderToday(); setInterval(renderToday, 60000);
