@@ -288,6 +288,7 @@
     .polaroid:nth-child(2) { transform: translateY(-10px) rotate(2deg); }
     .polaroid:nth-child(3) { transform: rotate(8deg); }
     .polaroids:hover .polaroid { transform: rotate(0) translateY(-6px); }
+    [hidden] { display: none !important; }   /* el que està amagat, ho està sempre (p. ex. el botó de l'àlbum sense enllaç) */
     .album { display: flex; flex-direction: column; align-items: center; gap: 1.3rem; }
     .btn.solid { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; padding: 0.85rem 1.6rem; font-size: 0.78rem; }
     .btn.solid:hover { background: var(--ink); border-color: var(--ink); }
