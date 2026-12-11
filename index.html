@@ -239,6 +239,13 @@
     .place strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.15; }
     .place small { color: var(--muted); font-size: 0.85rem; }
     @media (max-width: 700px) { .places { grid-template-columns: 1fr; } }
+    .go-maps { display: none; font-style: normal; margin-top: 0.35rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage-dark); }
+    /* Mòbil: sense mapa incrustat (sortia en blanc i es quedava l'scroll); cada lloc obre Google Maps */
+    @media (hover: none) and (pointer: coarse) {
+      .map-frame, .map-actions { display: none !important; }
+      .go-maps { display: block; }
+      .place[aria-selected="true"] { border-color: var(--line); box-shadow: none; }
+    }
     .map-frame { margin-top: 1.2rem; aspect-ratio: 16 / 8; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); box-shadow: var(--shadow); }
     .map-frame iframe { width: 100%; height: 100%; border: 0; filter: saturate(0.75) sepia(0.08); }
     @media (max-width: 700px) { .map-frame { aspect-ratio: 1 / 1; } }
@@ -410,17 +417,17 @@
       <div class="section-head reveal">
         <img src="assets/img/branca.webp" alt="" width="1000" height="211" loading="lazy">
         <h2>Com arribar-hi</h2>
-        <p class="lead">Toqueu cada lloc per veure'l al mapa.</p>
+        <p class="lead" id="placesLead">Toqueu cada lloc per veure'l al mapa.</p>
       </div>
 
       <div class="places reveal" role="tablist" aria-label="Llocs">
         <button class="place" role="tab" aria-selected="true" data-tab="0">
           <img src="assets/img/esglesia-mini.webp" alt="" width="360" height="270" loading="lazy">
-          <span><span class="eyebrow">2/4 de 12 · Cerimònia</span><strong>Església de Sant Miquel Sacot</strong><small>Santa Pau</small></span>
+          <span><span class="eyebrow">2/4 de 12 · Cerimònia</span><strong>Església de Sant Miquel Sacot</strong><small>Santa Pau</small><em class="go-maps">Com arribar-hi ↗</em></span>
         </button>
         <button class="place" role="tab" aria-selected="false" data-tab="1">
           <img src="assets/img/moixina-mini.webp" alt="" width="360" height="270" loading="lazy">
-          <span><span class="eyebrow">Dinar, celebració i ball</span><strong>Restaurant La Moixina</strong><small>Olot</small></span>
+          <span><span class="eyebrow">Dinar, celebració i ball</span><strong>Restaurant La Moixina</strong><small>Olot</small><em class="go-maps">Com arribar-hi ↗</em></span>
         </button>
       </div>
 
@@ -577,7 +584,9 @@
     /* ---------- Un sol bucle per a tota la pàgina ---------- */
     const subs = new Set();
     let lenis = null;
-    if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.85 });
+    // Dins del recorregut, la roda/touchpad la gestiona el pas a pas (vegeu més avall); fora, Lenis
+    let lenisGate = () => true;
+    if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, virtualScroll: (d) => lenisGate(d) });
     const loop = (time) => { lenis && lenis.raf(time); subs.forEach((fn) => fn(time)); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     const scrollToTarget = (el) => {
@@ -838,13 +847,12 @@
       outro.style.transform = `translate3d(0, ${(1 - o) * 20}px, 0)`;
     });
 
-    /* ---------- Pantalles tàctils: un gest = un moment del recorregut ----------
-       Amb el dit, un gest ràpid podia recórrer diverses pantalles i saltar-se moments.
-       Dins l'escenari, el gest el gestionem nosaltres: mentre arrossegues, l'escena segueix
-       el dit; en deixar-lo anar, avancem (o retrocedim) exactament un moment, amb animació.
-       Fora de l'escenari, l'scroll és el normal del mòbil. */
+    /* ---------- Un gest = un moment del recorregut (mòbil, touchpad, roda i teclat) ----------
+       Dins l'escenari, cada gest avança (o retrocedeix) exactament un moment, amb animació.
+       Mòbil: mentre arrossegues, l'escena segueix el dit. Touchpad/roda: s'ignora la inèrcia
+       del gest fins que acaba. Fora de l'escenari, l'scroll és el normal. */
     (() => {
-      if (!matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+      const touchOnly = matchMedia("(hover: none) and (pointer: coarse)").matches;
       const marks = $$(".snap"), arribar = $("#arribar");
       let stops = [];
       const measure = () => { stops = marks.map((m) => Math.round(stage.offsetTop + m.offsetTop)).concat(Math.round(arribar.offsetTop)); };
@@ -869,6 +877,44 @@
         if (t >= 1) stepAnim = null;
       });
 
+      // Som dins del recorregut (o just a «Com arribar-hi» i tornant enrere)?
+      const zone = (dir) => { const y = window.scrollY; return y < last() - 2 || (y <= last() + 2 && dir < 0); };
+      const step = (dir) => {
+        const s = window.scrollY; let i;
+        if (stepAnim) i = stepAnim.i + dir;
+        else if (dir > 0) i = stops.findIndex((v) => v > s + 4);
+        else { const r = [...stops].reverse().findIndex((v) => v < s - 4); i = r < 0 ? -1 : stops.length - 1 - r; }
+        if (i < 0) i = nearest(s);
+        goTo(i);
+      };
+      // Touchpad i roda del ratolí
+      let acc = 0, lastWheel = 0, quietUntil = 0;
+      const swallowing = () => stepAnim || performance.now() < quietUntil;   // el gest que ens ha mogut encara cueja
+      lenisGate = (d) => !(swallowing() || zone(Math.sign(d.deltaY)));
+      addEventListener("wheel", (e) => {
+        if (e.ctrlKey || nav.classList.contains("open")) return;
+        const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        const now = performance.now();
+        if (swallowing()) { e.preventDefault(); lastWheel = now; quietUntil = Math.max(quietUntil, now + 180); return; }  // cua d'inèrcia
+        if (!dy || !zone(Math.sign(dy))) { acc = 0; return; }
+        e.preventDefault();
+        const gap = now - lastWheel; lastWheel = now;
+        if (gap > 220) acc = 0;                                      // un gest nou
+        acc += dy;
+        if (Math.abs(acc) < 24) return;
+        step(Math.sign(acc)); acc = 0; quietUntil = now + 250;
+      }, { passive: false });
+
+      // Teclat: fletxes, Re Pàg / Av Pàg i espai
+      addEventListener("keydown", (e) => {
+        if (nav.classList.contains("open") || e.target.closest("a, button, input, textarea, select, iframe")) return;
+        const k = e.key, dir = ["ArrowDown", "PageDown"].includes(k) || (k === " " && !e.shiftKey) ? 1
+          : ["ArrowUp", "PageUp"].includes(k) || (k === " " && e.shiftKey) ? -1 : 0;
+        if (!dir || !zone(dir)) return;
+        e.preventDefault(); if (!stepAnim) step(dir);
+      });
+
+      if (!touchOnly && !("ontouchstart" in window)) return;          // sense pantalla tàctil, ja hem acabat
       let y0 = 0, s0 = 0, yLast = 0, tLast = 0, vel = 0, engaged = null;
       addEventListener("touchstart", (e) => {
         if (e.touches.length > 1 || nav.classList.contains("open")) { engaged = false; return; }
@@ -948,11 +994,20 @@
         dir: "https://www.google.com/maps/dir/?api=1&destination=Restaurant+La+Moixina+Olot", label: "Indicacions fins al restaurant" }
     ];
     const frame = $("#mapFrame"), places = $$("[data-tab]");
-    new IntersectionObserver((entries, obs) => {
-      if (entries[0].isIntersecting && !frame.getAttribute("src")) { frame.src = frame.dataset.src; obs.disconnect(); }
-    }, { rootMargin: "400px" }).observe(frame);
+    const touchDevice = matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (touchDevice) {
+      // Mòbil: no carreguem el mapa; cada lloc obre directament les indicacions a Google Maps
+      $("#placesLead").textContent = "Toqueu cada lloc per obrir les indicacions a Google Maps.";
+      places.forEach((b) => { b.removeAttribute("role"); b.removeAttribute("aria-selected"); });
+      $(".places").removeAttribute("role");
+    } else {
+      new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting && !frame.getAttribute("src")) { frame.src = frame.dataset.src; obs.disconnect(); }
+      }, { rootMargin: "400px" }).observe(frame);
+    }
     places.forEach((b) => b.addEventListener("click", () => {
       const m = maps[b.dataset.tab];
+      if (touchDevice) { window.open(m.dir, "_blank", "noopener"); return; }
       places.forEach((x) => x.setAttribute("aria-selected", x === b));
       frame.src = m.src; $("#dirBtn").href = m.dir; $("#dirLabel").textContent = m.label;
     }));
