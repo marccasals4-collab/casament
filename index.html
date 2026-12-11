@@ -121,6 +121,10 @@
     .countdown { display: flex; justify-content: center; gap: clamp(0.4rem, 1.6vw, 0.8rem); margin-top: 0.7rem; }
     .cd-box { width: clamp(58px, 13.5vw, 74px); padding: 0.5rem 0 0.35rem; background: rgba(253, 252, 248, 0.88); border: 1px solid var(--line); border-radius: 14px; }
     .cd-num { display: block; font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .today { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.1rem; }
+    .today .btn { background: rgba(253, 252, 248, 0.85); }
+    .today .btn.solid { background: var(--sage-dark); }
+    .today .btn.solid:hover, .today .btn:not(.solid):hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
     .cd-msg { font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 1.9rem); font-style: italic; color: var(--sage-dark); padding: 0.4rem 0; }
     .cd-box small { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
@@ -358,6 +362,17 @@
           <div class="cd-box"><span class="cd-num" id="cd-h">–</span><small>hores</small></div>
           <div class="cd-box"><span class="cd-num" id="cd-m">–</span><small>minuts</small></div>
           <div class="cd-box"><span class="cd-num" id="cd-s">–</span><small>segons</small></div>
+        </div>
+        <!-- Només el dia del casament: accés directe a l'àlbum i als mapes -->
+        <div class="today" id="today" hidden>
+          <a class="btn solid" id="todayAlbum" href="#" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            Pengeu-hi les fotos
+          </a>
+          <a class="btn" href="#arribar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Com arribar-hi
+          </a>
         </div>
       </div>
 
@@ -680,6 +695,19 @@
     };
     renderAlbum(); setInterval(renderAlbum, 60000);
 
+    /* ---------- Mode «dia del casament» ----------
+       Del 19 de juny a les 00:00 fins al 20 a les 6 del matí (el ball pot anar tard),
+       a dalt de tot surten «Pengeu-hi les fotos» (si ja hi ha l'enllaç) i «Com arribar-hi». */
+    const DAY = { from: new Date("2027-06-19T00:00:00+02:00").getTime(), to: new Date("2027-06-20T06:00:00+02:00").getTime() };
+    const todayBox = $("#today"), todayAlbum = $("#todayAlbum");
+    const renderToday = () => {
+      const now = Date.now(), on = now >= DAY.from && now < DAY.to;
+      todayBox.hidden = !on;
+      todayAlbum.hidden = !(on && ALBUM_URL);
+      if (ALBUM_URL) todayAlbum.href = ALBUM_URL;
+    };
+    renderToday(); setInterval(renderToday, 60000);
+
     /* =========================================================
        L'escenari. Cada moment és una finestra de progrés (0–1):
        Moments on s'atura el mòbil: 0 · 0.17 · 0.33 · 0.58 · 0.82 · 0.99
@@ -801,6 +829,7 @@
       intro.style.transform = `translate3d(0, ${-tOut * 8}vh, 0)`;
       intro.style.filter = tOut > 0.01 && tOut < 0.99 ? `blur(${tOut * 8}px)` : "";
       intro.style.visibility = tOut >= 0.999 ? "hidden" : "";
+      intro.style.pointerEvents = tOut > 0.35 ? "none" : "";
       const hv = 1 - range(p, ...BEATS.hint);
       hint.style.opacity = hv.toFixed(3);
 
