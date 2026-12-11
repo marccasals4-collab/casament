@@ -104,6 +104,9 @@
     /* El panorama: la càmera s'hi mou per sobre (coordenades 2172 × 724) */
     .world { position: absolute; left: 0; top: 0; width: 2172px; height: 724px; transform-origin: 0 0; will-change: transform, opacity; z-index: 1; }
     .world img { width: 2172px; height: 724px; max-width: none; }
+    /* L'església en alta resolució, damunt del panorama, per quan la càmera s'hi acosta */
+    .world img.detail { position: absolute; left: 0; top: 0; width: 1300px; height: 724px; opacity: 0; transition: opacity 0.6s ease; }
+    .world img.detail.ready { opacity: 1; }
 
     /* Benvinguda (entre el panorama i les flors) */
     .intro { position: absolute; left: 0; right: 0; top: 0; z-index: 3; text-align: center; padding: clamp(5rem, 11svh, 7rem) 1rem 0; will-change: transform, opacity, filter; }
@@ -207,6 +210,7 @@
     html:not(.js) .stage__pin { position: relative; height: auto; overflow: visible; padding-bottom: 2rem; }
     html:not(.js) .world { position: relative; width: 100%; height: auto; }
     html:not(.js) .world img { width: 100%; height: auto; }
+    html:not(.js) .world img.detail { display: none; }
     html:not(.js) .intro, html:not(.js) .beat { position: relative; opacity: 1; inset: auto; margin: 1rem auto; }
     html:not(.js) .reel, html:not(.js) .journey, html:not(.js) .outro, html:not(.js) .route-note, html:not(.js) .hint, html:not(.js) .fg { display: none; }
 
@@ -344,6 +348,7 @@
           <img src="assets/img/panorama.webp" width="2172" height="724" fetchpriority="high"
                alt="Il·lustració en aquarel·la de l'església de Sant Miquel Sacot entre prats i turons de la Garrotxa">
         </picture>
+        <img class="detail" id="worldDetail" alt="" aria-hidden="true" width="1300" height="724" decoding="async">
       </div>
 
       <div class="reel" id="reel" aria-hidden="true">
@@ -1019,6 +1024,16 @@
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
+
+    /* ---------- L'església en alta resolució: es carrega quan la pàgina ja és a punt ---------- */
+    const detail = $("#worldDetail");
+    const loadDetail = () => {
+      const show = () => detail.classList.add("ready");
+      detail.addEventListener("load", () => (detail.decode ? detail.decode().then(show, show) : show()), { once: true });
+      detail.src = "assets/img/panorama-detall.webp";
+    };
+    if (document.readyState === "complete") setTimeout(loadDetail, 200);
+    else addEventListener("load", () => setTimeout(loadDetail, 200), { once: true });
 
     /* ---------- Mapa: els dos es carreguen per endavant, en un moment de calma ---------- */
     const maps = [
