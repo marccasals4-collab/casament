@@ -29,8 +29,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jost-latin-300-normal.woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="preload" as="image" href="assets/img/panorama.webp" media="(min-width: 768px)">
-  <link rel="preload" as="image" href="assets/img/panorama-m.webp" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="assets/img/panorama.webp" fetchpriority="high">
   <style>
     /* ============ Tipografies (servides des de la mateixa web) ============ */
     @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
@@ -72,7 +71,7 @@
       padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
       transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
     }
-    .nav.scrolled { background: rgba(248, 247, 242, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+    .nav.scrolled { background: rgba(248, 247, 242, 0.96); box-shadow: 0 1px 0 var(--line); }
     .brand { font-family: var(--serif); font-size: 1.5rem; text-decoration: none; }
     .brand em { color: var(--sage); }
     .nav ul { list-style: none; display: flex; gap: 1.8rem; }
@@ -103,7 +102,7 @@
 
     /* El panorama: la càmera s'hi mou per sobre (coordenades 2172 × 724) */
     .world { position: absolute; left: 0; top: 0; width: 2172px; height: 724px; transform-origin: 0 0; will-change: transform, opacity; z-index: 1; }
-    .world img { width: 2172px; height: 724px; max-width: none; }
+    .world img { width: 2172px; height: 724px; max-width: none; will-change: transform; }
     /* L'església en alta resolució, damunt del panorama, per quan la càmera s'hi acosta */
     .world img.detail { position: absolute; left: 0; top: 0; width: 1300px; height: 724px; opacity: 0; transition: opacity 0.6s ease; }
     .world img.detail.ready { opacity: 1; }
@@ -343,18 +342,15 @@
     <div class="stage__pin">
 
       <div class="world" id="world">
-        <picture>
-          <source media="(max-width: 767px)" srcset="assets/img/panorama-m.webp">
-          <img src="assets/img/panorama.webp" width="2172" height="724" fetchpriority="high"
-               alt="Il·lustració en aquarel·la de l'església de Sant Miquel Sacot entre prats i turons de la Garrotxa">
-        </picture>
+        <img id="pano" src="assets/img/panorama.webp" width="2172" height="724" fetchpriority="high"
+             alt="Il·lustració en aquarel·la de l'església de Sant Miquel Sacot entre prats i turons de la Garrotxa">
         <img class="detail" id="worldDetail" alt="" aria-hidden="true" width="1300" height="724" decoding="async">
       </div>
 
       <div class="reel" id="reel" aria-hidden="true">
-        <figure class="reel__item"><img src="assets/img/esglesia.webp" alt="" width="1100" height="825"></figure>
-        <figure class="reel__item"><img src="assets/img/pont.webp" alt="" width="1100" height="825" loading="lazy"></figure>
-        <figure class="reel__item"><img src="assets/img/moixina.webp" alt="" width="1100" height="825" loading="lazy"></figure>
+        <figure class="reel__item"><img data-src="assets/img/esglesia.webp" alt="" width="1100" height="825"></figure>
+        <figure class="reel__item"><img data-src="assets/img/pont.webp" alt="" width="1100" height="825"></figure>
+        <figure class="reel__item"><img data-src="assets/img/moixina.webp" alt="" width="1100" height="825"></figure>
       </div>
 
       <div class="intro" id="intro">
@@ -554,6 +550,10 @@
         <a class="stay" href="https://www.google.com/maps/search/?api=1&amp;query=Allotjaments+Rurals+Can+Pere+Petit+Santa+Pau" target="_blank" rel="noopener">
           <div><h3>Can Pere Petit</h3><p>Apartaments i habitacions rurals.</p></div>
           <span class="go">Veure al mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="stay" href="https://placamajor.com/" target="_blank" rel="noopener">
+          <div><h3>Apartaments Plaça Major</h3><p>Apartaments al nucli medieval, a la plaça Major.</p></div>
+          <span class="go">Veure la web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
       <p class="tip reveal">Us recomanem reservar amb temps.</p>
@@ -832,11 +832,10 @@
       const toReel = smooth(range(p, ...BEATS.toReel));
       world.style.opacity = (p < BEATS.back[0] ? 1 - toReel : back).toFixed(3);
 
-      // 2. Benvinguda: s'esvaeix cap amunt i es desenfoca
+      // 2. Benvinguda: s'esvaeix cap amunt
       const tOut = easeOut(range(p, ...BEATS.titleOut));
       intro.style.opacity = (1 - tOut).toFixed(3);
       intro.style.transform = `translate3d(0, ${-tOut * 8}vh, 0)`;
-      intro.style.filter = tOut > 0.01 && tOut < 0.99 ? `blur(${tOut * 8}px)` : "";
       intro.style.visibility = tOut >= 0.999 ? "hidden" : "";
       intro.style.pointerEvents = tOut > 0.35 ? "none" : "";
       const hv = 1 - range(p, ...BEATS.hint);
@@ -1025,6 +1024,11 @@
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
 
+    /* ---------- Ordre de càrrega: primer el panorama, després el rodet ---------- */
+    const pano = $("#pano");
+    const loadReel = () => $$(".reel__item img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+    if (pano.complete) loadReel(); else { pano.addEventListener("load", loadReel, { once: true }); pano.addEventListener("error", loadReel, { once: true }); }
+
     /* ---------- L'església en alta resolució: es carrega quan la pàgina ja és a punt ---------- */
     const detail = $("#worldDetail");
     const loadDetail = () => {
@@ -1062,7 +1066,13 @@
       frames[0].addEventListener("load", () => setTimeout(second, 300), { once: true });
       setTimeout(() => loadMap(frames[1]), 15000);
     };
-    const kickOff = () => setTimeout(() => whenStill(startMaps), 800);
+    // No abans d'haver passat les dues primeres transicions (o d'estar 15 s quiet a dalt), perquè no les entrebanqui
+    const pastIntro = () => scrollY > stage.offsetTop + 0.3 * (stage.offsetHeight - innerHeight);
+    const kickOff = () => {
+      const t0 = performance.now();
+      const wait = () => (pastIntro() || performance.now() - t0 > 15000 ? whenStill(startMaps) : setTimeout(wait, 500));
+      wait();
+    };
     if (document.readyState === "complete") kickOff(); else addEventListener("load", kickOff, { once: true });
     // Si algú hi arriba molt de pressa, es carrega igualment
     new IntersectionObserver((entries, obs) => {
