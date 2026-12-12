@@ -648,10 +648,14 @@
       e.preventDefault(); closeMenu(); scrollToTarget(el);
     }));
     const links = $$("#menu a");
-    const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    ["arribar", "practica", "allotjament", "fotos"].forEach((id) => spy.observe(document.getElementById(id)));
+    // Només queda marcada la secció que és al mig de la pantalla; si no n'hi ha cap (a dalt de tot), cap enllaç marcat
+    const spyIds = ["arribar", "practica", "allotjament", "fotos"], inView = new Set();
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id)));
+      const current = spyIds.find((id) => inView.has(id));
+      links.forEach((l) => l.classList.toggle("active", !!current && l.getAttribute("href") === "#" + current));
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    spyIds.forEach((id) => spy.observe(document.getElementById(id)));
 
     /* ---------- Compte enrere (2/4 de 12, hora d'estiu) ----------
        Abans: compte enrere · el 19 de juny des de 2/4 de 12: «Avui és el gran dia!»
